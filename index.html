@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nzar</title>
+    <meta name="description" content="nzar - کارەبایی، کامیرا، دیکۆرات، چاککرنا ئامیران، بۆری و ئاو، تبرید المرکزي، ئاسنگەری و بۆیاغکرن.">
+    <meta property="og:title" content="nzar">
+    <meta property="og:description" content="داخوازیا خۆ ب ڕێکا واتسئاپێ بنێرە • Korek Telecom: 07507337441">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=75">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090706;
+            --bg-glow-1: rgba(120, 53, 15, 0.28);
+            --bg-glow-2: rgba(217, 119, 6, 0.22);
+            --card-bg: rgba(24, 18, 15, 0.78);
+            --surface-bg: #14100d;
+            --accent-primary: #92400e;
+            --accent-gold: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-border: rgba(245, 158, 11, 0.36);
+            --glass-blur: 10px;
+            --input-bg: rgba(255, 255, 255, 0.06);
+            --shadow-color: rgba(180, 83, 9, 0.34);
+        }
+
+        body[data-palette="royal-amethyst"] { --bg-glow-1: rgba(124, 58, 237, 0.24); --bg-glow-2: rgba(245, 176, 65, 0.18); --accent-primary: #7c3aed; --accent-gold: #f5b041; --glass-border: rgba(245, 176, 65, 0.32); --shadow-color: rgba(124, 58, 237, 0.32); }
+        body[data-palette="imperial-emerald"] { --bg-glow-1: rgba(5, 150, 105, 0.24); --bg-glow-2: rgba(253, 230, 138, 0.18); --accent-primary: #059669; --accent-gold: #fde68a; --glass-border: rgba(253, 230, 138, 0.32); --shadow-color: rgba(5, 150, 105, 0.30); }
+        body[data-palette="sovereign-crimson"] { --bg-glow-1: rgba(190, 18, 60, 0.24); --bg-glow-2: rgba(254, 205, 211, 0.18); --accent-primary: #be123c; --accent-gold: #fecdd3; --glass-border: rgba(254, 205, 211, 0.34); --shadow-color: rgba(190, 18, 60, 0.32); }
+        body[data-palette="sapphire-platinum"] { --bg-glow-1: rgba(37, 99, 235, 0.24); --bg-glow-2: rgba(226, 232, 240, 0.18); --accent-primary: #2563eb; --accent-gold: #e2e8f0; --glass-border: rgba(226, 232, 240, 0.32); --shadow-color: rgba(37, 99, 235, 0.30); }
+        body[data-palette="obsidian-bronze"] { --bg-dark: #090706; --bg-glow-1: rgba(120, 53, 15, 0.28); --bg-glow-2: rgba(217, 119, 6, 0.22); --card-bg: rgba(24, 18, 15, 0.78); --surface-bg: #14100d; --accent-primary: #92400e; --accent-gold: #f59e0b; --glass-border: rgba(245, 158, 11, 0.36); --shadow-color: rgba(180, 83, 9, 0.34); }
+        body[data-palette="velvet-rose"] { --bg-glow-1: rgba(157, 23, 77, 0.24); --bg-glow-2: rgba(254, 243, 199, 0.18); --accent-primary: #9d174d; --accent-gold: #fef3c7; --glass-border: rgba(254, 243, 199, 0.34); --shadow-color: rgba(157, 23, 77, 0.30); }
+        body[data-palette="aurora-jade"] { --bg-glow-1: rgba(13, 148, 136, 0.24); --bg-glow-2: rgba(240, 253, 250, 0.16); --accent-primary: #0d9488; --accent-gold: #5eead4; --glass-border: rgba(94, 234, 212, 0.32); --shadow-color: rgba(13, 148, 136, 0.30); }
+        body[data-palette="midnight-amber"] { --bg-glow-1: rgba(30, 64, 175, 0.24); --bg-glow-2: rgba(251, 191, 36, 0.18); --accent-primary: #1e40af; --accent-gold: #fbbf24; --glass-border: rgba(251, 191, 36, 0.32); --shadow-color: rgba(30, 64, 175, 0.30); }
+
+        body[data-mode="light"] {
+            --bg-dark: #f4f2fa;
+            --card-bg: rgba(255, 255, 255, 0.90);
+            --surface-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --input-bg: rgba(15, 23, 42, 0.05);
+            --glass-border: rgba(15, 23, 42, 0.14);
+        }
+
+        html { scroll-behavior: auto; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        button, a, .service-card, .archive-card, .close-btn, .studio-pill, .swatch-pill, .mode-seg button, .device-btn, .nav-tab { touch-action: manipulation; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 14% 16%, var(--bg-glow-1) 0%, transparent 45%),
+                radial-gradient(circle at 86% 84%, var(--bg-glow-2) 0%, transparent 45%);
+        }
+
+        body.overlay-open,
+        body.overlay-open .device-shell {
+            overflow: hidden !important;
+        }
+
+        .device-shell { width: 100%; margin: 0 auto; }
+        body[data-device="mobile"] .device-shell { max-width: 430px; margin: 14px auto 28px; border: 2px solid var(--glass-border); border-radius: 34px; background: rgba(9, 7, 6, 0.58); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65); overflow: hidden; }
+        body[data-device="mobile"] .service-card, body[data-device="mobile"] .archive-box, body[data-device="mobile"] .request-section, body[data-device="mobile"] .horizontal-nav, body[data-device="mobile"] .device-switcher, body[data-device="mobile"] .studio-pill { backdrop-filter: none; }
+        body[data-device="mobile"] .services-grid, body[data-device="mobile"] .archive-grid, body[data-device="mobile"] .request-form { grid-template-columns: 1fr; }
+
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            cursor: pointer;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        #splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+        .splash-letters { display: flex; gap: 10px; direction: ltr; }
+        .splash-letter {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(3.6rem, 12vw, 5.8rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            background: linear-gradient(165deg, #ffffff 0%, var(--accent-gold) 58%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: letterFloat 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .splash-letter:nth-child(2) { animation-delay: 0.07s; }
+        .splash-letter:nth-child(3) { animation-delay: 0.14s; }
+        .splash-letter:nth-child(4) { animation-delay: 0.21s; }
+        .splash-loading-line {
+            width: min(190px, 52vw);
+            height: 2.5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+        }
+        .splash-loading-line::after {
+            content: "";
+            display: block;
+            width: 45%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-gold), #ffffff);
+            animation: loadingSlide 0.85s ease-in-out infinite alternate;
+        }
+        @keyframes letterFloat {
+            0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes loadingSlide {
+            0% { transform: translateX(-15%); }
+            100% { transform: translateX(135%); }
+        }
+
+        .top-bar { max-width: 1150px; margin: 16px auto 0; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; position: relative; z-index: 200; }
+        .top-controls-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .device-switcher { display: flex; flex-wrap: wrap; gap: 4px; background: var(--card-bg); border: 1px solid var(--glass-border); padding: 5px; border-radius: 15px; backdrop-filter: blur(var(--glass-blur)); }
+        .device-btn { border: none; background: transparent; color: var(--text-muted); padding: 6px 11px; border-radius: 10px; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+        .device-btn.active, .device-btn:hover { background: var(--accent-gold); color: #07050f; }
+
+        .studio-pill { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid var(--glass-border); background: linear-gradient(135deg, rgba(255,255,255,0.10), var(--card-bg)); color: var(--text-main); cursor: pointer; font-size: 0.86rem; font-weight: 700; backdrop-filter: blur(var(--glass-blur)); box-shadow: 0 8px 22px var(--shadow-color); }
+        .studio-orbs-mini { display: flex; align-items: center; }
+        .studio-orbs-mini span { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--surface-bg); margin-inline-start: -5px; }
+        .studio-orbs-mini span:first-child { margin-inline-start: 0; background: var(--accent-primary); }
+        .studio-orbs-mini span:nth-child(2) { background: var(--accent-gold); }
+        .studio-orbs-mini span:nth-child(3) { background: #ffffff; }
+
+        .horizontal-nav-wrap { max-width: 1150px; margin: 14px auto 0; padding: 0 12px; position: sticky; top: 10px; z-index: 190; }
+        .horizontal-nav {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 5px;
+            padding: 6px;
+            border-radius: 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(var(--glass-blur));
+            overflow: hidden;
+        }
+        .nav-tab {
+            min-width: 0;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            padding: 9px 4px;
+            border-radius: 12px;
+            font-size: clamp(0.68rem, 2.3vw, 0.9rem);
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+            line-height: 1.25;
+        }
+        .nav-tab.active, .nav-tab:hover { background: linear-gradient(135deg, var(--accent-gold), var(--accent-primary)); color: #07050f; }
+
+        .studio-dock { position: fixed; top: 70px; left: 50%; transform: translateX(-50%) scale(0.98); width: min(410px, calc(100vw - 24px)); background: var(--surface-bg); border: 1px solid var(--accent-gold); border-radius: 24px; padding: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58); opacity: 0; visibility: hidden; pointer-events: none; z-index: 950; }
+        .studio-dock.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) scale(1); }
+        .dock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .dock-title { font-size: 0.96rem; font-weight: 700; color: var(--accent-gold); }
+        .dock-actions { display: flex; gap: 6px; }
+        .dock-mini-btn { border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text-main); border-radius: 9px; padding: 4px 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+        .mode-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--input-bg); padding: 4px; border-radius: 13px; margin-bottom: 14px; }
+        .mode-seg button { border: none; background: transparent; color: var(--text-muted); padding: 8px 6px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+        .mode-seg button.active { background: var(--accent-gold); color: #07050f; }
+        .dock-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+        .swatch-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+        .swatch-pill { border: 1.5px solid var(--glass-border); background: var(--input-bg); border-radius: 12px; padding: 8px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--text-main); font-size: 0.68rem; font-weight: 600; }
+        .swatch-pill.active { border-color: var(--accent-gold); box-shadow: 0 0 0 1px var(--accent-gold); }
+        .swatch-dot { width: 26px; height: 26px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.28); }
+        .blur-mini { display: flex; align-items: center; gap: 10px; }
+        .blur-mini input { flex: 1; accent-color: var(--accent-gold); cursor: pointer; }
+        .blur-mini span { font-size: 0.78rem; font-weight: 700; color: var(--accent-gold); min-width: 38px; text-align: center; }
+
+        .container { max-width: 1150px; margin: 0 auto; padding: 14px 18px 96px; }
+        .page-section { scroll-margin-top: 84px; margin-bottom: 54px; }
+
+        .section-header { text-align: center; margin-bottom: 22px; }
+        .section-header h2 { font-size: 1.62rem; color: var(--accent-gold); margin-bottom: 6px; }
+        .section-header p { color: var(--text-muted); font-size: 0.92rem; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 20px; }
+        .service-card { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 22px; overflow: hidden; cursor: pointer; backdrop-filter: blur(var(--glass-blur)); display: flex; flex-direction: column; }
+        .service-card:hover { border-color: var(--accent-gold); }
+        .card-img-wrap { position: relative; width: 100%; height: 180px; overflow: hidden; background: rgba(255,255,255,0.04); }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .card-number { position: absolute; top: 12px; inset-inline-start: 12px; background: rgba(7, 5, 15, 0.82); border: 1px solid var(--accent-gold); color: var(--accent-gold); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+        .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-body h3 { font-size: 1.2rem; margin-bottom: 7px; }
+        .card-body p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 14px; }
+        .card-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 10px; border-radius: 12px; background: linear-gradient(135deg, rgba(146, 64, 14, 0.22), rgba(245, 158, 11, 0.16)); border: 1px solid var(--glass-border); color: var(--accent-gold); font-size: 0.88rem; font-weight: 600; }
+
+        .archive-box { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 24px; padding: 26px 20px; backdrop-filter: blur(var(--glass-blur)); }
+        .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .archive-card { background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+        .archive-media { width: 100%; height: 190px; background: #000000; display: flex; align-items: center; justify-content: center; }
+        .archive-media video, .archive-media iframe { width: 100%; height: 100%; object-fit: cover; border: none; display: block; background: #000000; }
+        .archive-black-screen { width: 100%; height: 100%; background: #000000; }
+        .archive-body { padding: 15px; display: flex; flex-direction: column; gap: 7px; }
+        .archive-card h3 { font-size: 1.06rem; }
+        .archive-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
+        .archive-meta { font-size: 0.78rem; color: var(--accent-gold); font-weight: 600; }
+
+        .request-section { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 24px; padding: 30px 22px; backdrop-filter: blur(var(--glass-blur)); }
+        .request-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 15px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { font-size: 0.88rem; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea { background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 14px; color: var(--text-main); font-size: 0.92rem; outline: none; }
+        .form-group select option { background: var(--surface-bg); color: var(--text-main); }
+        .form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+        .btn-primary { width: 100%; border: none; border-radius: 12px; padding: 14px 22px; font-size: 0.98rem; font-weight: 700; cursor: pointer; background: linear-gradient(135deg, #25d366, #128c7e); color: #ffffff; }
+
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 3, 12, 0.84); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 20px; opacity: 0; visibility: hidden; overscroll-behavior: contain; }
+        .modal-backdrop.active { opacity: 1; visibility: visible; }
+        .modal-content { background: var(--surface-bg); border: 1px solid var(--accent-gold); border-radius: 24px; width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+        .modal-header { position: relative; height: 220px; background: #000; }
+        .modal-header img, .modal-header iframe, .modal-header video { width: 100%; height: 100%; object-fit: cover; object-position: center; border: none; display: block; }
+        .close-btn { position: absolute; top: 14px; inset-inline-start: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(7, 5, 15, 0.85); border: 1px solid var(--accent-gold); color: #fff; font-size: 1.4rem; cursor: pointer; z-index: 5; }
+        .modal-body { padding: 22px; }
+        .modal-body h2 { color: var(--accent-gold); font-size: 1.42rem; margin-bottom: 8px; }
+        .modal-body .desc { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 16px; line-height: 1.6; }
+        .sub-items-title { font-size: 0.96rem; margin-bottom: 10px; border-inline-start: 3px solid var(--accent-primary); padding-inline-start: 10px; font-weight: 700; }
+
+        .sub-items-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+        .sub-item-card { display: flex; align-items: center; gap: 12px; padding: 10px; background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 14px; }
+        .sub-item-card img { width: 78px; height: 78px; flex: 0 0 78px; border-radius: 11px; object-fit: cover; object-position: center; background: #0d0a08; cursor: zoom-in; display: block; }
+        .sub-item-body { padding: 0; min-width: 0; flex: 1; }
+        .sub-item-body strong { display: block; font-size: 0.94rem; color: var(--accent-gold); margin-bottom: 4px; }
+        .sub-item-body span { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; display: block; }
+
+        .modal-req-btn { width: 100%; padding: 12px; border-radius: 12px; border: none; background: var(--accent-gold); color: #07050f; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+
+        .lightbox-backdrop { position: fixed; inset: 0; background: rgba(4, 3, 8, 0.94); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 1200; padding: 18px; opacity: 0; visibility: hidden; transition: opacity 0.16s ease, visibility 0.16s ease; overscroll-behavior: contain; }
+        .lightbox-backdrop.active { opacity: 1; visibility: visible; }
+        .lightbox-card { width: 100%; max-width: 560px; background: var(--surface-bg); border: 1px solid var(--accent-gold); border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); }
+        .lightbox-img-wrap { position: relative; background: #000000; max-height: 62vh; display: flex; align-items: center; justify-content: center; }
+        .lightbox-img-wrap img { width: 100%; max-height: 62vh; object-fit: contain; display: block; }
+        .lightbox-close { position: absolute; top: 12px; inset-inline-start: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(7, 5, 15, 0.88); border: 1px solid var(--accent-gold); color: #fff; font-size: 1.35rem; cursor: pointer; }
+        .lightbox-caption { padding: 16px 18px; text-align: start; }
+        .lightbox-caption h3 { color: var(--accent-gold); font-size: 1.12rem; margin-bottom: 6px; }
+        .lightbox-caption p { color: var(--text-main); font-size: 0.9rem; line-height: 1.6; }
+
+        footer { margin-top: 34px; border-top: 1px solid var(--glass-border); padding-top: 28px; text-align: center; }
+        .social-title { font-size: 0.96rem; color: var(--text-muted); margin-bottom: 18px; font-weight: 600; }
+        .social-apps-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 22px; }
+        .app-tile { display: flex; flex-direction: column; align-items: center; gap: 7px; text-decoration: none; color: var(--text-main); width: 76px; }
+        .app-squircle { width: 62px; height: 62px; border-radius: 18px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.36); }
+        .app-squircle img { width: 32px; height: 32px; object-fit: contain; z-index: 2; }
+        .app-fallback { font-size: 1.3rem; font-weight: 800; z-index: 2; }
+        .tile-tiktok .app-squircle { background: linear-gradient(145deg, #0b0b0f 0%, #171722 65%, #fe2c55 100%); color: #fff; }
+        .tile-instagram .app-squircle { background: radial-gradient(circle at 22% 110%, #fdf497 0%, #fd5949 42%, #d6249f 68%, #285aeb 100%); color: #fff; }
+        .tile-snapchat .app-squircle { background: linear-gradient(160deg, #fffc00, #f3d200); color: #111; }
+        .tile-snapchat .app-squircle img { filter: invert(1) contrast(1.4); }
+        .tile-whatsapp .app-squircle { background: linear-gradient(160deg, #34e877, #128c7e); color: #fff; }
+        .tile-viber .app-squircle { background: linear-gradient(160deg, #8f67ff, #665cac); color: #fff; }
+        .app-name { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+
+        .phone-box { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; border-radius: 16px; background: var(--card-bg); border: 1px solid var(--glass-border); margin-bottom: 12px; }
+        .phone-label { font-size: 0.88rem; color: var(--accent-gold); font-weight: 700; direction: ltr; }
+        .copy-phone-btn { border: none; border-radius: 10px; padding: 7px 14px; background: var(--accent-gold); color: #07050f; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+        .call-phone-btn { text-decoration: none; border-radius: 10px; padding: 7px 14px; background: rgba(37, 211, 102, 0.18); border: 1px solid rgba(37, 211, 102, 0.5); color: #86efac; font-size: 0.82rem; font-weight: 700; }
+        .copyright { color: var(--text-muted); font-size: 0.85rem; }
+        .copyright span { color: var(--accent-gold); font-weight: 700; }
+
+        .wa-fab { position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 920; display: inline-flex; align-items: center; gap: 9px; padding: 12px 17px 12px 13px; border-radius: 999px; text-decoration: none; color: #ffffff; font-weight: 700; font-size: 0.88rem; background: linear-gradient(135deg, #25d366, #128c7e); border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: 0 12px 28px rgba(18, 140, 126, 0.45); }
+    </style>
+</head>
+<body data-mode="dark" data-palette="obsidian-bronze" data-device="desktop">
+
+    <div id="splash-screen" onclick="hideSplash()">
+        <div class="splash-letters" aria-label="nzar">
+            <span class="splash-letter">n</span>
+            <span class="splash-letter">z</span>
+            <span class="splash-letter">a</span>
+            <span class="splash-letter">r</span>
+        </div>
+        <div class="splash-loading-line" aria-hidden="true"></div>
+    </div>
+
+    <div class="device-shell">
+        <div class="top-bar">
+            <div class="device-switcher">
+                <button class="device-btn" id="dev-mobile" onclick="setDeviceMode('mobile')">📱 مۆبایل</button>
+                <button class="device-btn active" id="dev-desktop" onclick="setDeviceMode('desktop')">💻 کۆمپیوتەر</button>
+            </div>
+            <div class="top-controls-right">
+                <button class="studio-pill" id="studio-pill" onclick="toggleDock(event)">
+                    <span class="studio-orbs-mini"><span></span><span></span><span></span></span>
+                    <span id="studio-btn-label">هەلبژارتنا ڕەنگێ سایتی</span>
+                </button>
+            </div>
+        </div>
+
+        <nav class="horizontal-nav-wrap">
+            <div class="horizontal-nav">
+                <button type="button" class="nav-tab active" data-target="sec-home" onclick="goToSection('sec-home', this)" id="nav-home">سەرەکی</button>
+                <button type="button" class="nav-tab" data-target="sec-services" onclick="goToSection('sec-services', this)" id="nav-services">خزمەتگۆزاری</button>
+                <button type="button" class="nav-tab" data-target="sec-archive" onclick="goToSection('sec-archive', this)" id="nav-archive">ئەرشیڤ</button>
+                <button type="button" class="nav-tab" data-target="sec-contact" onclick="goToSection('sec-contact', this)" id="nav-contact">پەیوەندی</button>
+            </div>
+        </nav>
+
+        <div class="studio-dock" id="studio-dock" onclick="event.stopPropagation()">
+            <div class="dock-top">
+                <span class="dock-title" id="studio-title">هەلبژارتنا ڕەنگێ سایتی</span>
+                <div class="dock-actions">
+                    <button class="dock-mini-btn" id="reset-studio-btn" onclick="resetStudio()">سەرەکی</button>
+                    <button class="dock-mini-btn" onclick="closeDock()">✕</button>
+                </div>
+            </div>
+            <div class="mode-seg">
+                <button class="active" id="mode-dark" onclick="setMode('dark')">🌙 Dark</button>
+                <button id="mode-light" onclick="setMode('light')">☀️ Light</button>
+                <button id="mode-auto" onclick="setMode('auto')">⚡ Auto</button>
+            </div>
+            <div class="dock-label" id="palette-label">تێکەلەیێن ڕەنگان</div>
+            <div class="swatch-strip" id="royal-palettes"></div>
+            <div class="dock-label" id="blur-label">Glass Blur</div>
+            <div class="blur-mini">
+                <input type="range" min="0" max="20" value="10" id="blur-slider" oninput="setBlur(this.value)">
+                <span id="blur-val">10px</span>
+            </div>
+        </div>
+
+        <div class="container" id="main-content">
+            <section class="page-section" id="sec-home"></section>
+
+            <section class="page-section" id="sec-services">
+                <div class="section-header">
+                    <h2 id="srv-sec-title">جۆرێن کاری</h2>
+                    <p id="srv-sec-sub">بەشێ پێدڤی هەلبژێرە بۆ دیتنا وێنە، ڤیدیۆ و هوورکاتییان</p>
+                </div>
+                <div class="services-grid" id="services-grid"></div>
+            </section>
+
+            <section class="page-section" id="sec-archive">
+                <div class="archive-box">
+                    <div class="section-header">
+                        <h2 id="arc-sec-title">ئەرشیڤێ کارێن من</h2>
+                        <p id="arc-sec-sub">ئەرشیڤێ کارێن ب دویماهیک هاتین</p>
+                    </div>
+                    <div class="archive-grid" id="archive-grid"></div>
+                </div>
+            </section>
+
+            <section class="page-section request-section" id="sec-contact">
+                <div class="section-header">
+                    <h2 id="req-title">پەیوەندیکرن</h2>
+                    <p id="req-subtitle">داخوازیا خۆ بنڤیسە دا کو ب ڕێکا واتسئاپێ ب زووترین دەم بگەهیتە مە</p>
+                </div>
+                <form class="request-form" id="request-form" onsubmit="submitRequest(event)">
+                    <div class="form-group"><label id="lbl-name" for="req-name">ناڤێ تە</label><input type="text" id="req-name" required></div>
+                    <div class="form-group"><label id="lbl-phone" for="req-phone">ژمارا مۆبایلێ / واتسئاپ</label><input type="tel" id="req-phone" required></div>
+                    <div class="form-group"><label id="lbl-service" for="req-service">پۆلا کاری</label><select id="req-service"></select></div>
+                    <div class="form-group full"><label id="lbl-details" for="req-details">هوورکاتیا داخوازیێ</label><textarea id="req-details" rows="3" required></textarea></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="btn-send-wa">ناردن و تۆمارکرن ب ڕێکا واتسئاپێ</button>
+                    </div>
+                </form>
+
+                <footer>
+                    <div class="social-title" id="social-title">ل سەر تۆرێن جڤاکی دگەل مە بە</div>
+                    <div class="social-apps-row" id="social-links"></div>
+                    <div class="phone-box">
+                        <span class="phone-label">Korek Telecom: 07507337441</span>
+                        <button type="button" class="copy-phone-btn" id="copy-phone-btn" onclick="copyPhoneNumber()">کۆپی بکە</button>
+                        <a class="call-phone-btn" id="call-phone-btn" href="tel:07507337441">پەیوەندی</a>
+                    </div>
+                    <div class="copyright" id="copyright-text">هەموو ماف پاراستینە بۆ <span>NZAR</span></div>
+                </footer>
+            </section>
+        </div>
+    </div>
+
+    <a class="wa-fab" id="wa-fab" href="https://wa.me/9647507337441?text=%D8%B3%D9%84%D8%A7%DA%A4%20%D8%A8%DB%95%D8%B1%DB%8E%D8%B2%20%D9%86%D8%B2%D8%A7%D8%B1" target="_blank" rel="noopener">
+        <img src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="WA" width="21" height="21" onerror="this.style.display='none'">
+        <span id="wa-fab-label">واتسئاپ</span>
+    </a>
+
+    <div class="modal-backdrop" id="modal">
+        <div class="modal-content" id="modal-content">
+            <div class="modal-header" id="modal-media-wrap">
+                <img id="modal-img" src="" alt="" onerror="handleImgFallback(this)">
+                <button class="close-btn" onclick="closeModal(true)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h2 id="modal-title"></h2>
+                <p class="desc" id="modal-desc"></p>
+                <div class="sub-items-title" id="modal-sub-title">هوورکاتیێن ناڤخۆیی یێن ڤی بەشی:</div>
+                <div class="sub-items-grid" id="modal-items-grid"></div>
+                <button class="modal-req-btn" id="modal-req-btn" onclick="jumpToRequestFromModal()">داخوازیێ بۆ ڤی بەشی بنێرە</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox-backdrop" id="lightbox" onclick="if(event.target===this) closeLightbox(true)">
+        <div class="lightbox-card">
+            <div class="lightbox-img-wrap">
+                <img id="lightbox-img" src="" alt="" onerror="handleImgFallback(this)">
+                <button type="button" class="lightbox-close" onclick="closeLightbox(true)">&times;</button>
+            </div>
+            <div class="lightbox-caption">
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-desc"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SHEET_ID = "1LQuooKiENOG0-pyXcRnx-3Dh0ncaezfyFxdNq0FDOLk";
+        const AUTO_SYNC_MS = 5 * 60 * 1000;
+        const DEFAULT_PALETTE = "obsidian-bronze";
+        const FALLBACK_IMG = "https://images.unsplash.com/photo-1581092338049-6eab7c781373?auto=format&fit=crop&w=800&q=80";
+        const PHONE_RAW = "07507337441";
+        const AUTO_MSG = "سلاڤ بەرێز نزار";
+        const ENCODED_AUTO_MSG = encodeURIComponent(AUTO_MSG);
+        const SOCIAL_LINKS = {
+            whatsappNumber: "9647507337441",
+            tiktok: "https://vm.tiktok.com/ZS9mFwt7U9CgL-f4LAe/",
+            instagram: "https://www.instagram.com/nzar_dindar_?lqvp=dnNveDdndnZ4Nndp",
+            snapchat: "https://www.snapchat.com/add/nzar_bani?share_id=l0ElvkO34M8&locale=ar-IQ",
+            whatsapp: `https://wa.me/9647507337441?text=${ENCODED_AUTO_MSG}`,
+            viber: `viber://chat?number=%2B9647507337441&draft=${ENCODED_AUTO_MSG}`
+        };
+
+        const ROYAL_PALETTES = [
+            { id: "obsidian-bronze", short: "Bronze", grad: "linear-gradient(135deg,#92400e,#f59e0b)" },
+            { id: "royal-amethyst", short: "Amethyst", grad: "linear-gradient(135deg,#7c3aed,#f5b041)" },
+            { id: "imperial-emerald", short: "Emerald", grad: "linear-gradient(135deg,#059669,#fde68a)" },
+            { id: "sovereign-crimson", short: "Crimson", grad: "linear-gradient(135deg,#be123c,#fecdd3)" },
+            { id: "sapphire-platinum", short: "Sapphire", grad: "linear-gradient(135deg,#2563eb,#e2e8f0)" },
+            { id: "velvet-rose", short: "Velvet", grad: "linear-gradient(135deg,#9d174d,#fef3c7)" },
+            { id: "aurora-jade", short: "Jade", grad: "linear-gradient(135deg,#0d9488,#5eead4)" },
+            { id: "midnight-amber", short: "Amber", grad: "linear-gradient(135deg,#1e40af,#fbbf24)" }
+        ];
+
+        const IMGS = {
+            elec: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=75",
+            cam: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=700&q=75",
+            decor: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=75",
+            app: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=75",
+            plumb: "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=700&q=75",
+            hvac: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75",
+            metal: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=75",
+            paint: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=75"
+        };
+
+        const KEY_ALIASES = {
+            dec: "decor", deco: "decor", electric: "elec", camera: "cam", cameras: "cam",
+            appliance: "app", appliances: "app", plumber: "plumb", plumbing: "plumb", ac: "hvac", painting: "paint"
+        };
+        function canonicalKey(key) {
+            const k = (key || "").trim().toLowerCase();
+            return KEY_ALIASES[k] || k;
+        }
+
+        let SERVICES = [
+            { key: "elec", title: "کارێن کارەبایی", desc: "دامەزراندن و چاککرنا هەموو جۆرێن کارەبا مالان و بازارگانان.", img: IMGS.elec, video: "", active: true },
+            { key: "cam", title: "تەکنۆلۆژیا و کامیرایان", desc: "دانان و چاککرنا سیستەمێ چاڤدێریێ، ئینتەرنێت و ئامیرێن زیرەک.", img: IMGS.cam, video: "", active: true },
+            { key: "decor", title: "دیکۆرات و نەخشەسازی", desc: "ڕازاندنا ناڤ مالان و دوکانان ب ستایلێن کلاسیک و مۆدێرن.", img: IMGS.decor, video: "", active: true },
+            { key: "app", title: "چاککرنا ئامیران", desc: "سەرپەرشتیکرن و چاککرنا ئامیرێن کارەبایی و ناڤ مالێ ب گەرەنتی.", img: IMGS.app, video: "", active: true },
+            { key: "plumb", title: "کارێن بۆری و ئاڤێ", desc: "خزمەتگوزاریێن کاملێن تەئسیکردن و چاککرنا سیستەمێ ئاڤێ.", img: IMGS.plumb, video: "", active: true },
+            { key: "hvac", title: "تبرید المرکزي", desc: "نەخشەسازی، دامەزراندن و چاککرنا سیستەمێن سارکرنا ناوەندی.", img: IMGS.hvac, video: "", active: true },
+            { key: "metal", title: "ئاسنگەری", desc: "چێکرن، لەحیمکاری و دامەزراندنا دەرگا، پەنجەرە و ستراکچەرێن ئاسنی.", img: IMGS.metal, video: "", active: true },
+            { key: "paint", title: "بۆیاغکرنا خان و شوقەیان", desc: "بۆیاغکرنا ناڤخۆیی و دەرەکی یا خان و شوقەیان ب باشترین مەواد.", img: IMGS.paint, video: "", active: true }
+        ];
+
+        let RAW_SERVICE_ITEMS = {
+            elec: [
+                { title: "پلاک (Sockets)", desc: "دانان و گوهۆڕینا پلاکێن سێ-خەت", img: IMGS.elec, video: "" },
+                { title: "لید (LED Strip)", desc: "ڕوناهیا LED یا ڤەشارتی", img: IMGS.decor, video: "" },
+                { title: "گلوپ و سپۆت", desc: "بەستنا گلوپێن ئابووری", img: IMGS.app, video: "" }
+            ],
+            metal: [
+                { title: "دەرگایێن ئاسنی", desc: "چێکرن و بۆیاغکرنا دەرگایێن سێکیوری", img: IMGS.metal, video: "" }
+            ]
+        };
+
+        let RAW_ARCHIVE_ITEMS = [
+            { cat: "elec", img: IMGS.elec, video: "", title: "تەئسیکردنا کارەبا ڤێلایەکا مودێرن", desc: "بەستنا بۆردێن ATS، ڕوناهیا LED و پاراستنا تەمام.", meta: "دهۆک • 2026", show: true },
+            { cat: "metal", img: IMGS.metal, video: "", title: "چێکرنا دەرگا و پەنجەرێن ئاسنی", desc: "لەحیمکاری، نەردەوان و ستراکچەرێن ئاسنی.", meta: "دهۆک • 2026", show: true }
+        ];
+
+        let activeServiceIndex = 0, currentSubItems = [];
+        let ignoreNextPopState = false, modalHistoryPushed = false, lightboxHistoryPushed = false, isSyncingSheet = false;
+
+        function updateBodyScrollLock() {
+            const locked = modal.classList.contains("active") || lightbox.classList.contains("active");
+            document.body.classList.toggle("overlay-open", locked);
+        }
+
+        function normalizeMediaUrl(url) {
+            if (!url) return "";
+            const u = url.trim();
+            const driveMatch = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (driveMatch) return `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
+            return u;
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [], cur = "", q = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i];
+                if (c === '"') { if (q && text[i+1] === '"') { cur += '"'; i++; } else q = !q; }
+                else if (c === ',' && !q) { row.push(cur); cur = ""; }
+                else if ((c === '\n' || c === '\r') && !q) {
+                    if (c === '\r' && text[i+1] === '\n') i++;
+                    row.push(cur); rows.push(row); row = []; cur = "";
+                } else cur += c;
+            }
+            if (cur.length || row.length) { row.push(cur); rows.push(row); }
+            return rows.filter(r => r.some(cell => cell.trim() !== ""));
+        }
+
+        async function fetchSheetTab(tabName) {
+            const bust = Date.now();
+            const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}&t=${bust}`;
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error(tabName);
+            const rows = parseCSV(await res.text());
+            return rows.slice(1);
+        }
+
+        async function syncAllFromSheet() {
+            if (isSyncingSheet) return;
+            isSyncingSheet = true;
+            let changed = false;
+
+            try {
+                const srvRows = await fetchSheetTab("Services");
+                srvRows.forEach(r => {
+                    const idx = Number(r[0]);
+                    if (Number.isNaN(idx) || !SERVICES[idx]) return;
+                    const srv = SERVICES[idx];
+                    if (r[2] && r[2].trim()) srv.title = r[2].trim();
+                    if (r[3] && r[3].trim()) srv.desc = r[3].trim();
+                    const img = normalizeMediaUrl(r[4] || "");
+                    if (img) srv.img = img;
+                    srv.video = (r[5] || "").trim();
+                    srv.active = String(r[6] ?? "TRUE").toUpperCase() !== "FALSE";
+                });
+                changed = true;
+            } catch (err) { console.error("Services sync error:", err); }
+
+            try {
+                const itemRows = await fetchSheetTab("Service_Items");
+                const grouped = {};
+                itemRows.forEach(r => {
+                    const key = canonicalKey(r[0] || "");
+                    if (!key) return;
+                    if (!grouped[key]) grouped[key] = [];
+                    grouped[key].push({
+                        title: (r[1] || "").trim(),
+                        desc: (r[2] || "").trim(),
+                        img: normalizeMediaUrl(r[3] || "") || FALLBACK_IMG,
+                        video: (r[4] || "").trim()
+                    });
+                });
+                if (Object.keys(grouped).length) {
+                    RAW_SERVICE_ITEMS = grouped;
+                    changed = true;
+                }
+            } catch (err) { console.error("Service_Items sync error:", err); }
+
+            try {
+                const arcRows = await fetchSheetTab("Archive");
+                const parsed = arcRows.map(r => ({
+                    cat: canonicalKey(r[0] || "elec"),
+                    title: (r[1] || "").trim(),
+                    desc: (r[2] || "").trim(),
+                    img: normalizeMediaUrl(r[3] || "") || FALLBACK_IMG,
+                    video: (r[4] || "").trim(),
+                    meta: (r[5] || "").trim(),
+                    show: String(r[6] ?? "TRUE").toUpperCase() !== "FALSE"
+                })).filter(x => x.title && x.show);
+                if (parsed.length) {
+                    RAW_ARCHIVE_ITEMS = parsed;
+                    changed = true;
+                }
+            } catch (err) { console.error("Archive sync error:", err); }
+
+            if (changed) {
+                renderServices();
+                renderArchive();
+                populateServiceSelect();
+                if (modal.classList.contains("active")) openModal(activeServiceIndex, true);
+            }
+            isSyncingSheet = false;
+        }
+
+        function goToSection(secId, tabEl) {
+            document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+            if (tabEl) tabEl.classList.add("active");
+            const el = document.getElementById(secId);
+            if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+        }
+
+        function handleImgFallback(img) {
+            if (img.dataset.fbApplied) return;
+            img.dataset.fbApplied = "1";
+            img.src = FALLBACK_IMG;
+        }
+
+        function hideSplash() { document.getElementById("splash-screen").classList.add("hide"); }
+
+        function setDeviceMode(mode) {
+            const target = mode === "mobile" ? "mobile" : "desktop";
+            document.body.dataset.device = target;
+            document.getElementById("dev-mobile").classList.toggle("active", target === "mobile");
+            document.getElementById("dev-desktop").classList.toggle("active", target === "desktop");
+            localStorage.setItem("nzar_device_mode", target);
+        }
+
+        function copyPhoneNumber() {
+            const btn = document.getElementById("copy-phone-btn");
+            const done = () => { btn.textContent = "کۆپی بوو ✓"; setTimeout(() => { btn.textContent = "کۆپی بکە"; }, 1100); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PHONE_RAW).then(done).catch(fallback);
+            else fallback();
+            function fallback() { const ta = document.createElement("textarea"); ta.value = PHONE_RAW; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); }
+        }
+
+        function isValidVideoUrl(v) {
+            const url = (v || "").trim();
+            if (!url) return false;
+            return /^(https?:\/\/|\/\/)/i.test(url) && (
+                /youtu\.be\/|youtube\.com\/(watch|embed|shorts)/i.test(url) ||
+                /drive\.google\.com\/file\/d\//i.test(url) ||
+                /\.(mp4|webm|ogg)(\?.*)?$/i.test(url)
+            );
+        }
+
+        function buildArchiveMedia(item) {
+            if (isValidVideoUrl(item.video)) {
+                const v = item.video.trim();
+                const yt = v.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+                if (yt) return `<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen loading="lazy"></iframe>`;
+                const driveVid = v.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+                if (driveVid) return `<iframe src="https://drive.google.com/file/d/${driveVid[1]}/preview" allow="autoplay" loading="lazy"></iframe>`;
+                return `<video src="${v}" controls preload="metadata" playsinline></video>`;
+            }
+            return `<div class="archive-black-screen"></div>`;
+        }
+
+        function buildMediaElement(videoUrl, fallbackImg, title) {
+            const v = (videoUrl || "").trim();
+            if (isValidVideoUrl(v)) {
+                const yt = v.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+                if (yt) return `<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe>`;
+                const driveVid = v.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+                if (driveVid) return `<iframe src="https://drive.google.com/file/d/${driveVid[1]}/preview" allow="autoplay"></iframe>`;
+                return `<video src="${v}" poster="${fallbackImg}" controls playsinline></video>`;
+            }
+            return `<img src="${fallbackImg}" alt="${title}" onerror="handleImgFallback(this)">`;
+        }
+
+        function renderArchive() {
+            const grid = document.getElementById("archive-grid");
+            if (!grid) return;
+            const items = (RAW_ARCHIVE_ITEMS || []).filter(x => x && x.title && x.show !== false);
+            if (!items.length) {
+                grid.innerHTML = `<div class="archive-card"><div class="archive-media"><div class="archive-black-screen"></div></div></div>`;
+                return;
+            }
+            grid.innerHTML = items.map(item => `
+                <article class="archive-card">
+                    <div class="archive-media">${buildArchiveMedia(item)}</div>
+                    <div class="archive-body">
+                        <h3>${item.title}</h3>
+                        ${item.desc ? `<p>${item.desc}</p>` : ""}
+                        ${item.meta ? `<div class="archive-meta">${item.meta}</div>` : ""}
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function renderSocialLinks() {
+            const apps = [
+                { name: "TikTok", cls: "tile-tiktok", url: SOCIAL_LINKS.tiktok, icon: "https://cdn.simpleicons.org/tiktok/ffffff", fb: "TT" },
+                { name: "Instagram", cls: "tile-instagram", url: SOCIAL_LINKS.instagram, icon: "https://cdn.simpleicons.org/instagram/ffffff", fb: "IG" },
+                { name: "Snapchat", cls: "tile-snapchat", url: SOCIAL_LINKS.snapchat, icon: "https://cdn.simpleicons.org/snapchat/000000", fb: "SC" },
+                { name: "WhatsApp", cls: "tile-whatsapp", url: SOCIAL_LINKS.whatsapp, icon: "https://cdn.simpleicons.org/whatsapp/ffffff", fb: "WA" },
+                { name: "Viber", cls: "tile-viber", url: SOCIAL_LINKS.viber, icon: "https://cdn.simpleicons.org/viber/ffffff", fb: "VB" }
+            ];
+            document.getElementById("social-links").innerHTML = apps.map(a => `
+                <a class="app-tile ${a.cls}" href="${a.url}" target="_blank" rel="noopener">
+                    <div class="app-squircle"><img src="${a.icon}" alt="${a.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="app-fallback" style="display:none;">${a.fb}</span></div>
+                    <span class="app-name">${a.name}</span>
+                </a>
+            `).join("");
+        }
+
+        function renderRoyalPalettes(activeId) {
+            document.getElementById("royal-palettes").innerHTML = ROYAL_PALETTES.map(p => `
+                <button class="swatch-pill ${p.id === activeId ? 'active' : ''}" data-palette="${p.id}" onclick="selectPaletteAndClose('${p.id}')">
+                    <span class="swatch-dot" style="background:${p.grad};"></span><span>${p.short}</span>
+                </button>
+            `).join("");
+        }
+
+        function toggleDock(e) { e.stopPropagation(); document.getElementById("studio-dock").classList.toggle("open"); }
+        function closeDock() { document.getElementById("studio-dock").classList.remove("open"); }
+        document.addEventListener("pointerdown", (e) => {
+            const dock = document.getElementById("studio-dock"), pill = document.getElementById("studio-pill");
+            if (!dock.contains(e.target) && !pill.contains(e.target)) closeDock();
+        }, { passive: true });
+
+        function setMode(mode) {
+            const resolved = mode === "auto" ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : mode;
+            document.body.dataset.mode = resolved;
+            ["dark", "light", "auto"].forEach(m => document.getElementById("mode-" + m).classList.toggle("active", m === mode));
+            localStorage.setItem("nzar_mode_pref", mode);
+        }
+
+        function setPalette(paletteId) { document.body.dataset.palette = paletteId; renderRoyalPalettes(paletteId); localStorage.setItem("nzar_palette_v2", paletteId); }
+        function selectPaletteAndClose(paletteId) { setPalette(paletteId); closeDock(); }
+        function setBlur(val) { document.documentElement.style.setProperty("--glass-blur", `${val}px`); document.getElementById("blur-val").textContent = `${val}px`; localStorage.setItem("nzar_blur", val); }
+        function resetStudio() { setMode("dark"); setPalette(DEFAULT_PALETTE); setBlur(10); document.getElementById("blur-slider").value = 10; closeDock(); }
+
+        function renderServices() {
+            document.getElementById("services-grid").innerHTML = SERVICES
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => item.active !== false)
+                .map(({ item, idx }) => `
+                    <div class="service-card" onclick="openModal(${idx})">
+                        <div class="card-img-wrap">
+                            <img src="${item.img}" alt="${item.title}" loading="${idx < 3 ? 'eager' : 'lazy'}" onerror="handleImgFallback(this)">
+                            <div class="card-number">${idx + 1}</div>
+                        </div>
+                        <div class="card-body">
+                            <div><h3>${item.title}</h3><p>${item.desc}</p></div>
+                            <div class="card-btn">دیتنا جۆرێن کاری ←</div>
+                        </div>
+                    </div>
+                `).join("");
+        }
+
+        function populateServiceSelect() {
+            const select = document.getElementById("req-service");
+            const prev = select.value;
+            select.innerHTML = SERVICES.map((s, i) => `<option value="${i}">${s.title}</option>`).join("");
+            select.value = prev || "0";
+        }
+
+        const lightbox = document.getElementById("lightbox");
+        function openLightbox(index) {
+            const sub = currentSubItems[index];
+            if (!sub) return;
+            const imgEl = document.getElementById("lightbox-img");
+            delete imgEl.dataset.fbApplied;
+            imgEl.src = sub.img || FALLBACK_IMG;
+            imgEl.alt = sub.title || "";
+            document.getElementById("lightbox-title").textContent = sub.title || "";
+            document.getElementById("lightbox-desc").textContent = sub.desc || "";
+            lightbox.classList.add("active");
+            updateBodyScrollLock();
+            if (!lightboxHistoryPushed) {
+                history.pushState({ nzarOverlay: "lightbox" }, "", window.location.href);
+                lightboxHistoryPushed = true;
+            }
+        }
+        function closeLightbox(fromButton = false) {
+            lightbox.classList.remove("active");
+            updateBodyScrollLock();
+            if (fromButton && lightboxHistoryPushed) {
+                lightboxHistoryPushed = false;
+                ignoreNextPopState = true;
+                history.back();
+            } else {
+                lightboxHistoryPushed = false;
+            }
+        }
+
+        function renderModalSubItems() {
+            document.getElementById("modal-items-grid").innerHTML = currentSubItems.length
+                ? currentSubItems.map((sub, i) => `
+                    <div class="sub-item-card">
+                        <img src="${sub.img}" alt="${sub.title}" onerror="handleImgFallback(this)" onclick="openLightbox(${i})">
+                        <div class="sub-item-body">
+                            <strong>${sub.title}</strong>
+                            <span>${sub.desc}</span>
+                        </div>
+                    </div>
+                `).join("")
+                : `<p style="color:var(--text-muted);font-size:0.86rem;">هیچ وردەکارییەک بۆ ئەم بەشە لە Service_Items تۆمار نەکراوە.</p>`;
+        }
+
+        const modal = document.getElementById("modal");
+        const modalContent = document.getElementById("modal-content");
+        function openModal(idx, isRefresh = false) {
+            activeServiceIndex = idx;
+            const item = SERVICES[idx];
+            if (!item) return;
+            if (!isRefresh) {
+                document.getElementById("modal-media-wrap").innerHTML = `${buildMediaElement(item.video, item.img, item.title)}<button class="close-btn" onclick="closeModal(true)">&times;</button>`;
+                modalContent.scrollTop = 0;
+            }
+            document.getElementById("modal-title").textContent = item.title;
+            document.getElementById("modal-desc").textContent = item.desc;
+            const key = canonicalKey(item.key || "");
+            currentSubItems = (RAW_SERVICE_ITEMS[key] || []).map(sub => ({ ...sub }));
+            renderModalSubItems();
+            modal.classList.add("active");
+            updateBodyScrollLock();
+            if (!isRefresh && !modalHistoryPushed) {
+                history.pushState({ nzarOverlay: "modal" }, "", window.location.href);
+                modalHistoryPushed = true;
+            }
+        }
+        function closeModal(fromButton = false) {
+            modal.classList.remove("active");
+            updateBodyScrollLock();
+            if (fromButton && modalHistoryPushed) {
+                modalHistoryPushed = false;
+                ignoreNextPopState = true;
+                history.back();
+            } else {
+                modalHistoryPushed = false;
+            }
+        }
+        modal.addEventListener("click", e => { if (e.target === modal) closeModal(true); });
+
+        function jumpToRequestFromModal() {
+            document.getElementById("req-service").value = String(activeServiceIndex);
+            closeModal(true);
+            goToSection("sec-contact", document.getElementById("nav-contact"));
+        }
+
+        window.addEventListener("popstate", () => {
+            if (ignoreNextPopState) {
+                ignoreNextPopState = false;
+                return;
+            }
+            if (lightbox.classList.contains("active")) {
+                lightbox.classList.remove("active");
+                lightboxHistoryPushed = false;
+                updateBodyScrollLock();
+                return;
+            }
+            if (modal.classList.contains("active")) {
+                modal.classList.remove("active");
+                modalHistoryPushed = false;
+                updateBodyScrollLock();
+                return;
+            }
+            const dock = document.getElementById("studio-dock");
+            if (dock.classList.contains("open")) {
+                closeDock();
+                return;
+            }
+            history.pushState({ nzarGuard: true }, "", window.location.href);
+        });
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") {
+                syncAllFromSheet();
+            }
+        });
+
+        function submitRequest(e) {
+            e.preventDefault();
+            const idx = Number(document.getElementById("req-service").value || 0);
+            const name = document.getElementById("req-name").value.trim();
+            const phone = document.getElementById("req-phone").value.trim();
+            const service = (SERVICES[idx] && SERVICES[idx].title) || "";
+            const details = document.getElementById("req-details").value.trim();
+            const text = encodeURIComponent(`${AUTO_MSG}\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDetails: ${details}`);
+            window.open(`https://wa.me/${SOCIAL_LINKS.whatsappNumber}?text=${text}`, "_blank", "noopener");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            history.replaceState({ nzarRoot: true }, "", window.location.href);
+            history.pushState({ nzarGuard: true }, "", window.location.href);
+            setMode(localStorage.getItem("nzar_mode_pref") || "dark");
+            setPalette(localStorage.getItem("nzar_palette_v2") || DEFAULT_PALETTE);
+            setBlur(localStorage.getItem("nzar_blur") || "10");
+            setDeviceMode(localStorage.getItem("nzar_device_mode") || "desktop");
+            document.getElementById("blur-slider").value = localStorage.getItem("nzar_blur") || "10";
+            renderSocialLinks();
+            renderServices();
+            renderArchive();
+            populateServiceSelect();
+            syncAllFromSheet();
+            setInterval(syncAllFromSheet, AUTO_SYNC_MS);
+            setTimeout(hideSplash, 1200);
+        });
+    </script>
+</body>
+</html>
