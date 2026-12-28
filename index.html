@@ -2,13 +2,14 @@
 <html lang="ku" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>nzar</title>
     <meta name="description" content="nzar - کارەبایی، کامیرا، دیکۆرات، چاککرنا ئامیران، بۆری و ئاو، تبرید المرکزي، ئاسنگەری و بۆیاغکرن.">
     <meta property="og:title" content="nzar">
     <meta property="og:description" content="داخوازیا خۆ ب ڕێکا واتسئاپێ بنێرە • Korek Telecom: 07507337441">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=75">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2392400e'/><text x='50' y='70' font-family='Inter,sans-serif' font-size='58' font-weight='800' text-anchor='middle' fill='%23f59e0b'>N</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -40,17 +41,39 @@
 
         body[data-mode="light"] {
             --bg-dark: #f4f2fa;
-            --card-bg: rgba(255, 255, 255, 0.90);
+            --bg-glow-1: rgba(245, 158, 11, 0.16);
+            --bg-glow-2: rgba(146, 64, 14, 0.12);
+            --card-bg: rgba(255, 255, 255, 0.92);
             --surface-bg: #ffffff;
             --text-main: #0f172a;
             --text-muted: #475569;
             --input-bg: rgba(15, 23, 42, 0.05);
-            --glass-border: rgba(15, 23, 42, 0.14);
+            --glass-border: rgba(15, 23, 42, 0.16);
+            background-color: #f4f2fa;
+            color: #0f172a;
         }
+        body[data-mode="light"][data-palette="obsidian-bronze"] { --accent-gold: #b45309; }
+        body[data-mode="light"][data-palette="royal-amethyst"] { --accent-gold: #6d28d9; }
+        body[data-mode="light"][data-palette="imperial-emerald"] { --accent-gold: #047857; }
+        body[data-mode="light"][data-palette="sovereign-crimson"] { --accent-gold: #9f1239; }
+        body[data-mode="light"][data-palette="sapphire-platinum"] { --accent-gold: #1d4ed8; }
+        body[data-mode="light"][data-palette="velvet-rose"] { --accent-gold: #9d174d; }
+        body[data-mode="light"][data-palette="aurora-jade"] { --accent-gold: #0f766e; }
+        body[data-mode="light"][data-palette="midnight-amber"] { --accent-gold: #b45309; }
 
         html { scroll-behavior: auto; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-        button, a, .service-card, .archive-card, .close-btn, .studio-pill, .swatch-pill, .mode-seg button, .device-btn, .nav-tab { touch-action: manipulation; }
+        button, a, .service-card, .archive-card, .close-btn, .modal-back-btn, .studio-pill, .swatch-pill, .mode-seg button, .nav-tab { touch-action: manipulation; }
+
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
 
         body {
             background-color: var(--bg-dark);
@@ -63,76 +86,92 @@
         }
 
         body.overlay-open,
-        body.overlay-open .device-shell {
-            overflow: hidden !important;
-        }
+        body.overlay-open .device-shell { overflow: hidden !important; }
 
         .device-shell { width: 100%; margin: 0 auto; }
-        body[data-device="mobile"] .device-shell { max-width: 430px; margin: 14px auto 28px; border: 2px solid var(--glass-border); border-radius: 34px; background: rgba(9, 7, 6, 0.58); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65); overflow: hidden; }
-        body[data-device="mobile"] .service-card, body[data-device="mobile"] .archive-box, body[data-device="mobile"] .request-section, body[data-device="mobile"] .horizontal-nav, body[data-device="mobile"] .device-switcher, body[data-device="mobile"] .studio-pill { backdrop-filter: none; }
-        body[data-device="mobile"] .services-grid, body[data-device="mobile"] .archive-grid, body[data-device="mobile"] .request-form { grid-template-columns: 1fr; }
+        body[data-device="mobile"] .device-shell { max-width: 430px; margin: 14px auto 28px; border: 2px solid var(--glass-border); border-radius: 34px; background: var(--card-bg); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35); overflow: clip; }
+        body[data-device="mobile"] .service-card, body[data-device="mobile"] .archive-box, body[data-device="mobile"] .contact-section, body[data-device="mobile"] .horizontal-nav, body[data-device="mobile"] .studio-pill, body[data-device="mobile"] .clock-ticker { backdrop-filter: none; }
+        body[data-device="mobile"] .services-grid, body[data-device="mobile"] .archive-grid { grid-template-columns: 1fr; }
 
         #splash-screen {
-            position: fixed;
-            inset: 0;
-            background: var(--bg-dark);
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            cursor: pointer;
-            transition: opacity 0.25s ease, visibility 0.25s ease;
+            position: fixed; inset: 0; background: var(--bg-dark);
+            display: flex; flex-direction: column; gap: 18px; justify-content: center; align-items: center;
+            z-index: 9999; cursor: pointer;
+            transition: opacity 0.22s ease, visibility 0.22s ease;
         }
         #splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
         .splash-letters { display: flex; gap: 10px; direction: ltr; }
         .splash-letter {
             font-family: 'Inter', sans-serif;
             font-size: clamp(3.6rem, 12vw, 5.8rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
+            font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase;
             background: linear-gradient(165deg, #ffffff 0%, var(--accent-gold) 58%, var(--accent-primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: letterFloat 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: letterFloat 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .splash-letter:nth-child(2) { animation-delay: 0.07s; }
-        .splash-letter:nth-child(3) { animation-delay: 0.14s; }
-        .splash-letter:nth-child(4) { animation-delay: 0.21s; }
-        .splash-loading-line {
-            width: min(190px, 52vw);
-            height: 2.5px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
-            overflow: hidden;
-        }
-        .splash-loading-line::after {
-            content: "";
-            display: block;
-            width: 45%;
-            height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--accent-primary), var(--accent-gold), #ffffff);
-            animation: loadingSlide 0.85s ease-in-out infinite alternate;
-        }
+        .splash-letter:nth-child(2) { animation-delay: 0.05s; }
+        .splash-letter:nth-child(3) { animation-delay: 0.10s; }
+        .splash-letter:nth-child(4) { animation-delay: 0.15s; }
+        .splash-progress-wrap { width: min(220px, 58vw); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .splash-loading-line { width: 100%; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+        .splash-loading-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-primary), var(--accent-gold), #ffffff); transition: width 0.06s linear; }
+        .splash-percent { font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.04em; }
         @keyframes letterFloat {
-            0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+            0% { opacity: 0; transform: translateY(24px) scale(0.88); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes loadingSlide {
-            0% { transform: translateX(-15%); }
-            100% { transform: translateX(135%); }
         }
 
         .top-bar { max-width: 1150px; margin: 16px auto 0; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; position: relative; z-index: 200; }
         .top-controls-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-        .device-switcher { display: flex; flex-wrap: wrap; gap: 4px; background: var(--card-bg); border: 1px solid var(--glass-border); padding: 5px; border-radius: 15px; backdrop-filter: blur(var(--glass-blur)); }
-        .device-btn { border: none; background: transparent; color: var(--text-muted); padding: 6px 11px; border-radius: 10px; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
-        .device-btn.active, .device-btn:hover { background: var(--accent-gold); color: #07050f; }
+
+        .kurdistan-clock-frame {
+            position: relative;
+            padding: 2px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #d62828 0%, #d62828 33%, #f7f7f7 34%, #f7f7f7 66%, #1f8a4c 67%, #1f8a4c 100%);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(252, 191, 73, 0.35);
+        }
+        .clock-ticker {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background:
+                radial-gradient(circle at 82% 50%, rgba(252, 191, 73, 0.16), transparent 46%),
+                linear-gradient(180deg, rgba(16, 14, 13, 0.94), rgba(9, 8, 7, 0.96));
+            backdrop-filter: blur(var(--glass-blur));
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        body[data-mode="light"] .clock-ticker {
+            background:
+                radial-gradient(circle at 82% 50%, rgba(245, 158, 11, 0.20), transparent 48%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 242, 250, 0.96));
+            color: #0f172a;
+        }
+        .kurdistan-sun-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fde047 0%, #eab308 72%, #ca8a04 100%);
+            color: #111827;
+            font-size: 0.72rem;
+            font-weight: 900;
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+        }
+        .clock-sep { color: #facc15; opacity: 0.85; }
+        .clock-time { font-family: 'Inter', 'Noto Kufi Arabic', sans-serif; color: #facc15; direction: ltr; font-weight: 800; letter-spacing: 0.03em; }
+        body[data-mode="light"] .clock-time { color: #b45309; }
+        .clock-date { font-family: 'Inter', 'Noto Kufi Arabic', sans-serif; font-weight: 700; }
 
         .studio-pill { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid var(--glass-border); background: linear-gradient(135deg, rgba(255,255,255,0.10), var(--card-bg)); color: var(--text-main); cursor: pointer; font-size: 0.86rem; font-weight: 700; backdrop-filter: blur(var(--glass-blur)); box-shadow: 0 8px 22px var(--shadow-color); }
+        .studio-pill.sync-error::after { content: "⚠"; color: #ef4444; margin-inline-start: 4px; font-size: 0.85em; }
         .studio-orbs-mini { display: flex; align-items: center; }
         .studio-orbs-mini span { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--surface-bg); margin-inline-start: -5px; }
         .studio-orbs-mini span:first-child { margin-inline-start: 0; background: var(--accent-primary); }
@@ -140,36 +179,11 @@
         .studio-orbs-mini span:nth-child(3) { background: #ffffff; }
 
         .horizontal-nav-wrap { max-width: 1150px; margin: 14px auto 0; padding: 0 12px; position: sticky; top: 10px; z-index: 190; }
-        .horizontal-nav {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 5px;
-            padding: 6px;
-            border-radius: 18px;
-            background: var(--card-bg);
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(var(--glass-blur));
-            overflow: hidden;
-        }
-        .nav-tab {
-            min-width: 0;
-            border: none;
-            background: transparent;
-            color: var(--text-main);
-            padding: 9px 4px;
-            border-radius: 12px;
-            font-size: clamp(0.68rem, 2.3vw, 0.9rem);
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            text-align: center;
-            line-height: 1.25;
-        }
+        .horizontal-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 6px; border-radius: 18px; background: var(--card-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(var(--glass-blur)); overflow: hidden; }
+        .nav-tab { min-width: 0; border: none; background: transparent; color: var(--text-main); padding: 9px 4px; border-radius: 12px; font-size: clamp(0.68rem, 2.3vw, 0.9rem); font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; line-height: 1.25; }
         .nav-tab.active, .nav-tab:hover { background: linear-gradient(135deg, var(--accent-gold), var(--accent-primary)); color: #07050f; }
 
-        .studio-dock { position: fixed; top: 70px; left: 50%; transform: translateX(-50%) scale(0.98); width: min(410px, calc(100vw - 24px)); background: var(--surface-bg); border: 1px solid var(--accent-gold); border-radius: 24px; padding: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58); opacity: 0; visibility: hidden; pointer-events: none; z-index: 950; }
+        .studio-dock { position: fixed; top: 70px; left: 50%; transform: translateX(-50%) scale(0.98); width: min(410px, calc(100vw - 24px)); background: var(--surface-bg); border: 1px solid var(--accent-gold); border-radius: 24px; padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.58); opacity: 0; visibility: hidden; pointer-events: none; z-index: 950; }
         .studio-dock.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) scale(1); }
         .dock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .dock-title { font-size: 0.96rem; font-weight: 700; color: var(--accent-gold); }
@@ -188,7 +202,7 @@
         .blur-mini span { font-size: 0.78rem; font-weight: 700; color: var(--accent-gold); min-width: 38px; text-align: center; }
 
         .container { max-width: 1150px; margin: 0 auto; padding: 14px 18px 96px; }
-        .page-section { scroll-margin-top: 84px; margin-bottom: 54px; }
+        .page-section { scroll-margin-top: 96px; margin-bottom: 54px; }
 
         .section-header { text-align: center; margin-bottom: 22px; }
         .section-header h2 { font-size: 1.62rem; color: var(--accent-gold); margin-bottom: 6px; }
@@ -196,7 +210,7 @@
 
         .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 20px; }
         .service-card { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 22px; overflow: hidden; cursor: pointer; backdrop-filter: blur(var(--glass-blur)); display: flex; flex-direction: column; }
-        .service-card:hover { border-color: var(--accent-gold); }
+        .service-card:hover, .service-card:focus-visible { border-color: var(--accent-gold); outline: none; }
         .card-img-wrap { position: relative; width: 100%; height: 180px; overflow: hidden; background: rgba(255,255,255,0.04); }
         .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .card-number { position: absolute; top: 12px; inset-inline-start: 12px; background: rgba(7, 5, 15, 0.82); border: 1px solid var(--accent-gold); color: var(--accent-gold); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
@@ -207,24 +221,17 @@
 
         .archive-box { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 24px; padding: 26px 20px; backdrop-filter: blur(var(--glass-blur)); }
         .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .archive-empty { text-align: center; color: var(--text-muted); font-size: 0.92rem; padding: 28px 14px; border: 1px dashed var(--glass-border); border-radius: 18px; grid-column: 1 / -1; }
         .archive-card { background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
         .archive-media { width: 100%; height: 190px; background: #000000; display: flex; align-items: center; justify-content: center; }
-        .archive-media video, .archive-media iframe { width: 100%; height: 100%; object-fit: cover; border: none; display: block; background: #000000; }
+        .archive-media img, .archive-media video, .archive-media iframe { width: 100%; height: 100%; object-fit: cover; border: none; display: block; background: #000000; }
         .archive-black-screen { width: 100%; height: 100%; background: #000000; }
         .archive-body { padding: 15px; display: flex; flex-direction: column; gap: 7px; }
         .archive-card h3 { font-size: 1.06rem; }
         .archive-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
         .archive-meta { font-size: 0.78rem; color: var(--accent-gold); font-weight: 600; }
 
-        .request-section { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 24px; padding: 30px 22px; backdrop-filter: blur(var(--glass-blur)); }
-        .request-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 15px; }
-        .form-group { display: flex; flex-direction: column; gap: 6px; }
-        .form-group.full { grid-column: 1 / -1; }
-        .form-group label { font-size: 0.88rem; font-weight: 600; }
-        .form-group input, .form-group select, .form-group textarea { background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 14px; color: var(--text-main); font-size: 0.92rem; outline: none; }
-        .form-group select option { background: var(--surface-bg); color: var(--text-main); }
-        .form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-        .btn-primary { width: 100%; border: none; border-radius: 12px; padding: 14px 22px; font-size: 0.98rem; font-weight: 700; cursor: pointer; background: linear-gradient(135deg, #25d366, #128c7e); color: #ffffff; }
+        .contact-section { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 24px; padding: 30px 22px; backdrop-filter: blur(var(--glass-blur)); }
 
         .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 3, 12, 0.84); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 20px; opacity: 0; visibility: hidden; overscroll-behavior: contain; }
         .modal-backdrop.active { opacity: 1; visibility: visible; }
@@ -232,6 +239,7 @@
         .modal-header { position: relative; height: 220px; background: #000; }
         .modal-header img, .modal-header iframe, .modal-header video { width: 100%; height: 100%; object-fit: cover; object-position: center; border: none; display: block; }
         .close-btn { position: absolute; top: 14px; inset-inline-start: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(7, 5, 15, 0.85); border: 1px solid var(--accent-gold); color: #fff; font-size: 1.4rem; cursor: pointer; z-index: 5; }
+        .modal-back-btn { position: absolute; top: 14px; inset-inline-end: 14px; height: 38px; padding: 0 13px; border-radius: 999px; background: rgba(7, 5, 15, 0.85); border: 1px solid var(--accent-gold); color: var(--accent-gold); font-size: 0.84rem; font-weight: 700; cursor: pointer; z-index: 5; }
         .modal-body { padding: 22px; }
         .modal-body h2 { color: var(--accent-gold); font-size: 1.42rem; margin-bottom: 8px; }
         .modal-body .desc { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 16px; line-height: 1.6; }
@@ -244,7 +252,7 @@
         .sub-item-body strong { display: block; font-size: 0.94rem; color: var(--accent-gold); margin-bottom: 4px; }
         .sub-item-body span { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; display: block; }
 
-        .modal-req-btn { width: 100%; padding: 12px; border-radius: 12px; border: none; background: var(--accent-gold); color: #07050f; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+        .modal-req-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 12px; border-radius: 12px; border: none; background: var(--accent-gold); color: #07050f; font-weight: 700; font-size: 0.95rem; cursor: pointer; text-decoration: none; }
 
         .lightbox-backdrop { position: fixed; inset: 0; background: rgba(4, 3, 8, 0.94); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 1200; padding: 18px; opacity: 0; visibility: hidden; transition: opacity 0.16s ease, visibility 0.16s ease; overscroll-behavior: contain; }
         .lightbox-backdrop.active { opacity: 1; visibility: visible; }
@@ -252,11 +260,12 @@
         .lightbox-img-wrap { position: relative; background: #000000; max-height: 62vh; display: flex; align-items: center; justify-content: center; }
         .lightbox-img-wrap img { width: 100%; max-height: 62vh; object-fit: contain; display: block; }
         .lightbox-close { position: absolute; top: 12px; inset-inline-start: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(7, 5, 15, 0.88); border: 1px solid var(--accent-gold); color: #fff; font-size: 1.35rem; cursor: pointer; }
+        .lightbox-back-btn { position: absolute; top: 12px; inset-inline-end: 12px; height: 38px; padding: 0 13px; border-radius: 999px; background: rgba(7, 5, 15, 0.88); border: 1px solid var(--accent-gold); color: var(--accent-gold); font-size: 0.84rem; font-weight: 700; cursor: pointer; }
         .lightbox-caption { padding: 16px 18px; text-align: start; }
         .lightbox-caption h3 { color: var(--accent-gold); font-size: 1.12rem; margin-bottom: 6px; }
         .lightbox-caption p { color: var(--text-main); font-size: 0.9rem; line-height: 1.6; }
 
-        footer { margin-top: 34px; border-top: 1px solid var(--glass-border); padding-top: 28px; text-align: center; }
+        footer { border-top: 1px solid var(--glass-border); padding-top: 28px; text-align: center; }
         .social-title { font-size: 0.96rem; color: var(--text-muted); margin-bottom: 18px; font-weight: 600; }
         .social-apps-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 22px; }
         .app-tile { display: flex; flex-direction: column; align-items: center; gap: 7px; text-decoration: none; color: var(--text-main); width: 76px; }
@@ -283,25 +292,47 @@
 </head>
 <body data-mode="dark" data-palette="obsidian-bronze" data-device="desktop">
 
+    <h1 class="sr-only">nzar</h1>
+
+    <noscript>
+        <div style="position:fixed;inset:0;background:#090706;color:#f59e0b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:99999;font-family:'Inter',sans-serif;gap:12px;">
+            <div style="font-size:2.4rem;font-weight:800;">nzar</div>
+            <a href="tel:+9647507337441" style="color:#f59e0b;font-weight:700;font-size:1.1rem;text-decoration:none;direction:ltr;">+964 750 733 7441</a>
+            <a href="https://wa.me/9647507337441?text=%D8%B3%D9%84%D8%A7%DA%A4%20%D8%A8%DB%95%D8%B1%DB%8E%D8%B2%20%D9%86%D8%B2%D8%A7%D8%B1" style="color:#25d366;font-weight:700;text-decoration:none;">WhatsApp</a>
+        </div>
+    </noscript>
+
     <div id="splash-screen" onclick="hideSplash()">
         <div class="splash-letters" aria-label="nzar">
-            <span class="splash-letter">n</span>
-            <span class="splash-letter">z</span>
-            <span class="splash-letter">a</span>
-            <span class="splash-letter">r</span>
+            <span class="splash-letter" aria-hidden="true">n</span>
+            <span class="splash-letter" aria-hidden="true">z</span>
+            <span class="splash-letter" aria-hidden="true">a</span>
+            <span class="splash-letter" aria-hidden="true">r</span>
         </div>
-        <div class="splash-loading-line" aria-hidden="true"></div>
+        <div class="splash-progress-wrap" aria-hidden="true">
+            <div class="splash-loading-line">
+                <div class="splash-loading-fill" id="splash-bar"></div>
+            </div>
+            <div class="splash-percent" id="splash-percent">0%</div>
+        </div>
     </div>
 
     <div class="device-shell">
         <div class="top-bar">
-            <div class="device-switcher">
-                <button class="device-btn" id="dev-mobile" onclick="setDeviceMode('mobile')">📱 مۆبایل</button>
-                <button class="device-btn active" id="dev-desktop" onclick="setDeviceMode('desktop')">💻 کۆمپیوتەر</button>
+            <div class="kurdistan-clock-frame">
+                <div class="clock-ticker" id="iraq-clock-ticker" aria-live="polite">
+                    <span class="kurdistan-sun-badge" aria-hidden="true">☀</span>
+                    <span class="clock-date" id="clock-day-name">دوو شەمب</span>
+                    <span class="clock-sep">•</span>
+                    <span class="clock-date" id="clock-full-date">28/12/2026</span>
+                    <span class="clock-sep">•</span>
+                    <span class="clock-time" id="clock-time">--:--:--</span>
+                </div>
             </div>
+
             <div class="top-controls-right">
-                <button class="studio-pill" id="studio-pill" onclick="toggleDock(event)">
-                    <span class="studio-orbs-mini"><span></span><span></span><span></span></span>
+                <button class="studio-pill" id="studio-pill" onclick="toggleDock(event)" aria-expanded="false" aria-controls="studio-dock">
+                    <span class="studio-orbs-mini" aria-hidden="true"><span></span><span></span><span></span></span>
                     <span id="studio-btn-label">هەلبژارتنا ڕەنگێ سایتی</span>
                 </button>
             </div>
@@ -321,7 +352,7 @@
                 <span class="dock-title" id="studio-title">هەلبژارتنا ڕەنگێ سایتی</span>
                 <div class="dock-actions">
                     <button class="dock-mini-btn" id="reset-studio-btn" onclick="resetStudio()">سەرەکی</button>
-                    <button class="dock-mini-btn" onclick="closeDock()">✕</button>
+                    <button class="dock-mini-btn" onclick="closeDock()" aria-label="×">✕</button>
                 </div>
             </div>
             <div class="mode-seg">
@@ -346,7 +377,9 @@
                     <h2 id="srv-sec-title">جۆرێن کاری</h2>
                     <p id="srv-sec-sub">بەشێ پێدڤی هەلبژێرە بۆ دیتنا وێنە، ڤیدیۆ و هوورکاتییان</p>
                 </div>
-                <div class="services-grid" id="services-grid"></div>
+                <div class="services-grid" id="services-grid">
+                    <div class="archive-empty">چاوەڕێ بە... وێنە ژ Google Sheets دهێن</div>
+                </div>
             </section>
 
             <section class="page-section" id="sec-archive">
@@ -355,24 +388,17 @@
                         <h2 id="arc-sec-title">ئەرشیڤێ کارێن من</h2>
                         <p id="arc-sec-sub">ئەرشیڤێ کارێن ب دویماهیک هاتین</p>
                     </div>
-                    <div class="archive-grid" id="archive-grid"></div>
+                    <div class="archive-grid" id="archive-grid">
+                        <div class="archive-empty">چاوەڕێ بە... ئەرشیڤ دهێت</div>
+                    </div>
                 </div>
             </section>
 
-            <section class="page-section request-section" id="sec-contact">
+            <section class="page-section contact-section" id="sec-contact">
                 <div class="section-header">
                     <h2 id="req-title">پەیوەندیکرن</h2>
-                    <p id="req-subtitle">داخوازیا خۆ بنڤیسە دا کو ب ڕێکا واتسئاپێ ب زووترین دەم بگەهیتە مە</p>
+                    <p id="req-subtitle">ب ڕێکا واتسئاپ، ڤایبەر یان تۆرێن جڤاکی پەیوەندیێ ب مە بکە</p>
                 </div>
-                <form class="request-form" id="request-form" onsubmit="submitRequest(event)">
-                    <div class="form-group"><label id="lbl-name" for="req-name">ناڤێ تە</label><input type="text" id="req-name" required></div>
-                    <div class="form-group"><label id="lbl-phone" for="req-phone">ژمارا مۆبایلێ / واتسئاپ</label><input type="tel" id="req-phone" required></div>
-                    <div class="form-group"><label id="lbl-service" for="req-service">پۆلا کاری</label><select id="req-service"></select></div>
-                    <div class="form-group full"><label id="lbl-details" for="req-details">هوورکاتیا داخوازیێ</label><textarea id="req-details" rows="3" required></textarea></div>
-                    <div class="form-actions">
-                        <button type="submit" class="btn-primary" id="btn-send-wa">ناردن و تۆمارکرن ب ڕێکا واتسئاپێ</button>
-                    </div>
-                </form>
 
                 <footer>
                     <div class="social-title" id="social-title">ل سەر تۆرێن جڤاکی دگەل مە بە</div>
@@ -380,7 +406,7 @@
                     <div class="phone-box">
                         <span class="phone-label">Korek Telecom: 07507337441</span>
                         <button type="button" class="copy-phone-btn" id="copy-phone-btn" onclick="copyPhoneNumber()">کۆپی بکە</button>
-                        <a class="call-phone-btn" id="call-phone-btn" href="tel:07507337441">پەیوەندی</a>
+                        <a class="call-phone-btn" id="call-phone-btn" href="tel:+9647507337441">پەیوەندی</a>
                     </div>
                     <div class="copyright" id="copyright-text">هەموو ماف پاراستینە بۆ <span>NZAR</span></div>
                 </footer>
@@ -393,27 +419,29 @@
         <span id="wa-fab-label">واتسئاپ</span>
     </a>
 
-    <div class="modal-backdrop" id="modal">
+    <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-content" id="modal-content">
             <div class="modal-header" id="modal-media-wrap">
                 <img id="modal-img" src="" alt="" onerror="handleImgFallback(this)">
-                <button class="close-btn" onclick="closeModal(true)">&times;</button>
+                <button type="button" class="modal-back-btn" onclick="closeModal()">← Back</button>
+                <button type="button" class="close-btn" aria-label="×" onclick="closeModal()">&times;</button>
             </div>
             <div class="modal-body">
                 <h2 id="modal-title"></h2>
                 <p class="desc" id="modal-desc"></p>
                 <div class="sub-items-title" id="modal-sub-title">هوورکاتیێن ناڤخۆیی یێن ڤی بەشی:</div>
                 <div class="sub-items-grid" id="modal-items-grid"></div>
-                <button class="modal-req-btn" id="modal-req-btn" onclick="jumpToRequestFromModal()">داخوازیێ بۆ ڤی بەشی بنێرە</button>
+                <a class="modal-req-btn" id="modal-req-btn" href="https://wa.me/9647507337441?text=%D8%B3%D9%84%D8%A7%DA%A4%20%D8%A8%DB%95%D8%B1%DB%8E%D8%B2%20%D9%86%D8%B2%D8%A7%D8%B1" target="_blank" rel="noopener">پەیوەندیێ ب واتسئاپێ بکە</a>
             </div>
         </div>
     </div>
 
-    <div class="lightbox-backdrop" id="lightbox" onclick="if(event.target===this) closeLightbox(true)">
+    <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" onclick="if(event.target===this) closeLightbox()">
         <div class="lightbox-card">
             <div class="lightbox-img-wrap">
                 <img id="lightbox-img" src="" alt="" onerror="handleImgFallback(this)">
-                <button type="button" class="lightbox-close" onclick="closeLightbox(true)">&times;</button>
+                <button type="button" class="lightbox-back-btn" onclick="closeLightbox()">← Back</button>
+                <button type="button" class="lightbox-close" aria-label="×" onclick="closeLightbox()">&times;</button>
             </div>
             <div class="lightbox-caption">
                 <h3 id="lightbox-title"></h3>
@@ -425,6 +453,7 @@
     <script>
         const SHEET_ID = "1LQuooKiENOG0-pyXcRnx-3Dh0ncaezfyFxdNq0FDOLk";
         const AUTO_SYNC_MS = 5 * 60 * 1000;
+        const CACHE_KEY = "nzar_sheet_cache_v1";
         const DEFAULT_PALETTE = "obsidian-bronze";
         const FALLBACK_IMG = "https://images.unsplash.com/photo-1581092338049-6eab7c781373?auto=format&fit=crop&w=800&q=80";
         const PHONE_RAW = "07507337441";
@@ -439,6 +468,8 @@
             viber: `viber://chat?number=%2B9647507337441&draft=${ENCODED_AUTO_MSG}`
         };
 
+        const KURDISH_DAYS = ["ئێک شەمب", "دوو شەمب", "سێ شەمب", "چوار شەمب", "پێنج شەمب", "هەینی", "شەمبی"];
+
         const ROYAL_PALETTES = [
             { id: "obsidian-bronze", short: "Bronze", grad: "linear-gradient(135deg,#92400e,#f59e0b)" },
             { id: "royal-amethyst", short: "Amethyst", grad: "linear-gradient(135deg,#7c3aed,#f5b041)" },
@@ -450,17 +481,6 @@
             { id: "midnight-amber", short: "Amber", grad: "linear-gradient(135deg,#1e40af,#fbbf24)" }
         ];
 
-        const IMGS = {
-            elec: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=75",
-            cam: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=700&q=75",
-            decor: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=75",
-            app: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=75",
-            plumb: "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=700&q=75",
-            hvac: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75",
-            metal: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=75",
-            paint: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=75"
-        };
-
         const KEY_ALIASES = {
             dec: "decor", deco: "decor", electric: "elec", camera: "cam", cameras: "cam",
             appliance: "app", appliances: "app", plumber: "plumb", plumbing: "plumb", ac: "hvac", painting: "paint"
@@ -470,35 +490,96 @@
             return KEY_ALIASES[k] || k;
         }
 
+        function escapeHtml(v) {
+            if (v == null) return "";
+            return String(v)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
         let SERVICES = [
-            { key: "elec", title: "کارێن کارەبایی", desc: "دامەزراندن و چاککرنا هەموو جۆرێن کارەبا مالان و بازارگانان.", img: IMGS.elec, video: "", active: true },
-            { key: "cam", title: "تەکنۆلۆژیا و کامیرایان", desc: "دانان و چاککرنا سیستەمێ چاڤدێریێ، ئینتەرنێت و ئامیرێن زیرەک.", img: IMGS.cam, video: "", active: true },
-            { key: "decor", title: "دیکۆرات و نەخشەسازی", desc: "ڕازاندنا ناڤ مالان و دوکانان ب ستایلێن کلاسیک و مۆدێرن.", img: IMGS.decor, video: "", active: true },
-            { key: "app", title: "چاککرنا ئامیران", desc: "سەرپەرشتیکرن و چاککرنا ئامیرێن کارەبایی و ناڤ مالێ ب گەرەنتی.", img: IMGS.app, video: "", active: true },
-            { key: "plumb", title: "کارێن بۆری و ئاڤێ", desc: "خزمەتگوزاریێن کاملێن تەئسیکردن و چاککرنا سیستەمێ ئاڤێ.", img: IMGS.plumb, video: "", active: true },
-            { key: "hvac", title: "تبرید المرکزي", desc: "نەخشەسازی، دامەزراندن و چاککرنا سیستەمێن سارکرنا ناوەندی.", img: IMGS.hvac, video: "", active: true },
-            { key: "metal", title: "ئاسنگەری", desc: "چێکرن، لەحیمکاری و دامەزراندنا دەرگا، پەنجەرە و ستراکچەرێن ئاسنی.", img: IMGS.metal, video: "", active: true },
-            { key: "paint", title: "بۆیاغکرنا خان و شوقەیان", desc: "بۆیاغکرنا ناڤخۆیی و دەرەکی یا خان و شوقەیان ب باشترین مەواد.", img: IMGS.paint, video: "", active: true }
+            { key: "elec", title: "کارێن کارەبایی", desc: "دامەزراندن و چاککرنا هەموو جۆرێن کارەبا مالان و بازارگانان.", img: "", video: "", active: true },
+            { key: "cam", title: "تەکنۆلۆژیا و کامیرایان", desc: "دانان و چاککرنا سیستەمێ چاڤدێریێ، ئینتەرنێت و ئامیرێن زیرەک.", img: "", video: "", active: true },
+            { key: "decor", title: "دیکۆرات و نەخشەسازی", desc: "ڕازاندنا ناڤ مالان و دوکانان ب ستایلێن کلاسیک و مۆدێرن.", img: "", video: "", active: true },
+            { key: "app", title: "چاککرنا ئامیران", desc: "سەرپەرشتیکرن و چاککرنا ئامیرێن کارەبایی و ناڤ مالێ ب گەرەنتی.", img: "", video: "", active: true },
+            { key: "plumb", title: "کارێن بۆری و ئاڤێ", desc: "خزمەتگوزاریێن کاملێن تەئسیکردن و چاککرنا سیستەمێ ئاڤێ.", img: "", video: "", active: true },
+            { key: "hvac", title: "تبرید المرکزي", desc: "نەخشەسازی، دامەزراندن و چاککرنا سیستەمێن سارکرنا ناوەندی.", img: "", video: "", active: true },
+            { key: "metal", title: "ئاسنگەری", desc: "چێکرن، لەحیمکاری و دامەزراندنا دەرگا، پەنجەرە و ستراکچەرێن ئاسنی.", img: "", video: "", active: true },
+            { key: "paint", title: "بۆیاغکرنا خان و شوقەیان", desc: "بۆیاغکرنا ناڤخۆیی و دەرەکی یا خان و شوقەیان ب باشترین مەواد.", img: "", video: "", active: true }
         ];
 
-        let RAW_SERVICE_ITEMS = {
-            elec: [
-                { title: "پلاک (Sockets)", desc: "دانان و گوهۆڕینا پلاکێن سێ-خەت", img: IMGS.elec, video: "" },
-                { title: "لید (LED Strip)", desc: "ڕوناهیا LED یا ڤەشارتی", img: IMGS.decor, video: "" },
-                { title: "گلوپ و سپۆت", desc: "بەستنا گلوپێن ئابووری", img: IMGS.app, video: "" }
-            ],
-            metal: [
-                { title: "دەرگایێن ئاسنی", desc: "چێکرن و بۆیاغکرنا دەرگایێن سێکیوری", img: IMGS.metal, video: "" }
-            ]
-        };
-
-        let RAW_ARCHIVE_ITEMS = [
-            { cat: "elec", img: IMGS.elec, video: "", title: "تەئسیکردنا کارەبا ڤێلایەکا مودێرن", desc: "بەستنا بۆردێن ATS، ڕوناهیا LED و پاراستنا تەمام.", meta: "دهۆک • 2026", show: true },
-            { cat: "metal", img: IMGS.metal, video: "", title: "چێکرنا دەرگا و پەنجەرێن ئاسنی", desc: "لەحیمکاری، نەردەوان و ستراکچەرێن ئاسنی.", meta: "دهۆک • 2026", show: true }
-        ];
+        let RAW_SERVICE_ITEMS = {};
+        let RAW_ARCHIVE_ITEMS = [];
 
         let activeServiceIndex = 0, currentSubItems = [];
-        let ignoreNextPopState = false, modalHistoryPushed = false, lightboxHistoryPushed = false, isSyncingSheet = false;
+        let modalHistoryPushed = false, lightboxHistoryPushed = false, isSyncingSheet = false;
+        let lastFocusedBeforeModal = null, lastFocusedBeforeLightbox = null;
+        let lastModalMediaKey = "";
+        let syncIntervalId = null;
+        let clockIntervalId = null;
+        let autoModeMediaQuery = null;
+        let splashTimerId = null;
+
+        function saveSheetCache() {
+            try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify({
+                    ts: Date.now(),
+                    services: SERVICES,
+                    items: RAW_SERVICE_ITEMS,
+                    archive: RAW_ARCHIVE_ITEMS
+                }));
+            } catch (_) {}
+        }
+
+        function loadSheetCache() {
+            try {
+                const raw = localStorage.getItem(CACHE_KEY);
+                if (!raw) return false;
+                const data = JSON.parse(raw);
+                if (Array.isArray(data.services) && data.services.length) SERVICES = data.services;
+                if (data.items && typeof data.items === "object") RAW_SERVICE_ITEMS = data.items;
+                if (Array.isArray(data.archive)) RAW_ARCHIVE_ITEMS = data.archive;
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function updateIraqClock() {
+            const now = new Date();
+            const parts = new Intl.DateTimeFormat("en-CA", {
+                timeZone: "Asia/Baghdad",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            }).formatToParts(now);
+
+            const getPart = (type) => (parts.find(p => p.type === type) || {}).value || "00";
+            const year = Number(getPart("year"));
+            const month = getPart("month");
+            const day = getPart("day");
+            const hour = getPart("hour");
+            const minute = getPart("minute");
+            const second = getPart("second");
+
+            const utcDate = new Date(Date.UTC(year, Number(month) - 1, Number(day)));
+            const dayName = KURDISH_DAYS[utcDate.getUTCDay()] || "";
+
+            const dayEl = document.getElementById("clock-day-name");
+            const dateEl = document.getElementById("clock-full-date");
+            const timeEl = document.getElementById("clock-time");
+
+            if (dayEl) dayEl.textContent = dayName;
+            if (dateEl) dateEl.textContent = `${day}/${month}/${year}`;
+            if (timeEl) timeEl.textContent = `${hour}:${minute}:${second}`;
+        }
 
         function updateBodyScrollLock() {
             const locked = modal.classList.contains("active") || lightbox.classList.contains("active");
@@ -514,6 +595,7 @@
         }
 
         function parseCSV(text) {
+            if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
             const rows = [];
             let row = [], cur = "", q = false;
             for (let i = 0; i < text.length; i++) {
@@ -538,10 +620,20 @@
             return rows.slice(1);
         }
 
+        function markSyncError() {
+            const pill = document.getElementById("studio-pill");
+            if (pill) pill.classList.add("sync-error");
+        }
+        function clearSyncError() {
+            const pill = document.getElementById("studio-pill");
+            if (pill) pill.classList.remove("sync-error");
+        }
+
         async function syncAllFromSheet() {
             if (isSyncingSheet) return;
             isSyncingSheet = true;
             let changed = false;
+            let hadError = false;
 
             try {
                 const srvRows = await fetchSheetTab("Services");
@@ -557,7 +649,7 @@
                     srv.active = String(r[6] ?? "TRUE").toUpperCase() !== "FALSE";
                 });
                 changed = true;
-            } catch (err) { console.error("Services sync error:", err); }
+            } catch (err) { console.error("Services sync error:", err); hadError = true; }
 
             try {
                 const itemRows = await fetchSheetTab("Service_Items");
@@ -573,11 +665,8 @@
                         video: (r[4] || "").trim()
                     });
                 });
-                if (Object.keys(grouped).length) {
-                    RAW_SERVICE_ITEMS = grouped;
-                    changed = true;
-                }
-            } catch (err) { console.error("Service_Items sync error:", err); }
+                if (Object.keys(grouped).length) { RAW_SERVICE_ITEMS = grouped; changed = true; }
+            } catch (err) { console.error("Service_Items sync error:", err); hadError = true; }
 
             try {
                 const arcRows = await fetchSheetTab("Archive");
@@ -590,24 +679,27 @@
                     meta: (r[5] || "").trim(),
                     show: String(r[6] ?? "TRUE").toUpperCase() !== "FALSE"
                 })).filter(x => x.title && x.show);
-                if (parsed.length) {
-                    RAW_ARCHIVE_ITEMS = parsed;
-                    changed = true;
-                }
-            } catch (err) { console.error("Archive sync error:", err); }
+                RAW_ARCHIVE_ITEMS = parsed;
+                changed = true;
+            } catch (err) { console.error("Archive sync error:", err); hadError = true; }
 
             if (changed) {
+                saveSheetCache();
                 renderServices();
                 renderArchive();
-                populateServiceSelect();
                 if (modal.classList.contains("active")) openModal(activeServiceIndex, true);
             }
+            if (hadError) markSyncError(); else clearSyncError();
             isSyncingSheet = false;
         }
 
         function goToSection(secId, tabEl) {
             document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
             if (tabEl) tabEl.classList.add("active");
+            if (secId === "sec-home") {
+                window.scrollTo({ top: 0, behavior: "auto" });
+                return;
+            }
             const el = document.getElementById(secId);
             if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
         }
@@ -618,14 +710,46 @@
             img.src = FALLBACK_IMG;
         }
 
-        function hideSplash() { document.getElementById("splash-screen").classList.add("hide"); }
+        function hideSplash() {
+            if (splashTimerId) {
+                clearInterval(splashTimerId);
+                splashTimerId = null;
+            }
+            const bar = document.getElementById("splash-bar");
+            const pct = document.getElementById("splash-percent");
+            if (bar) bar.style.width = "100%";
+            if (pct) pct.textContent = "100%";
+            document.getElementById("splash-screen").classList.add("hide");
+        }
+
+        function startFastSplashLoader() {
+            const bar = document.getElementById("splash-bar");
+            const pct = document.getElementById("splash-percent");
+            let progress = 0;
+            splashTimerId = setInterval(() => {
+                progress += progress < 70 ? 14 : 10;
+                if (progress >= 100) {
+                    progress = 100;
+                    if (bar) bar.style.width = "100%";
+                    if (pct) pct.textContent = "100%";
+                    clearInterval(splashTimerId);
+                    splashTimerId = null;
+                    setTimeout(hideSplash, 80);
+                    return;
+                }
+                if (bar) bar.style.width = `${progress}%`;
+                if (pct) pct.textContent = `${progress}%`;
+            }, 35);
+        }
 
         function setDeviceMode(mode) {
-            const target = mode === "mobile" ? "mobile" : "desktop";
-            document.body.dataset.device = target;
-            document.getElementById("dev-mobile").classList.toggle("active", target === "mobile");
-            document.getElementById("dev-desktop").classList.toggle("active", target === "desktop");
-            localStorage.setItem("nzar_device_mode", target);
+            document.body.dataset.device = mode === "mobile" ? "mobile" : "desktop";
+        }
+
+        function detectDevice() {
+            if (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return "mobile";
+            if (window.innerWidth < 720) return "mobile";
+            return "desktop";
         }
 
         function copyPhoneNumber() {
@@ -650,10 +774,13 @@
             if (isValidVideoUrl(item.video)) {
                 const v = item.video.trim();
                 const yt = v.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
-                if (yt) return `<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen loading="lazy"></iframe>`;
+                if (yt) return `<iframe src="https://www.youtube.com/embed/${escapeHtml(yt[1])}" allowfullscreen loading="lazy"></iframe>`;
                 const driveVid = v.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-                if (driveVid) return `<iframe src="https://drive.google.com/file/d/${driveVid[1]}/preview" allow="autoplay" loading="lazy"></iframe>`;
-                return `<video src="${v}" controls preload="metadata" playsinline></video>`;
+                if (driveVid) return `<iframe src="https://drive.google.com/file/d/${escapeHtml(driveVid[1])}/preview" allow="autoplay" loading="lazy"></iframe>`;
+                return `<video src="${escapeHtml(v)}" controls preload="metadata" playsinline></video>`;
+            }
+            if (item.img) {
+                return `<img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title || "")}" loading="lazy" onerror="handleImgFallback(this)">`;
             }
             return `<div class="archive-black-screen"></div>`;
         }
@@ -662,12 +789,12 @@
             const v = (videoUrl || "").trim();
             if (isValidVideoUrl(v)) {
                 const yt = v.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
-                if (yt) return `<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe>`;
+                if (yt) return `<iframe src="https://www.youtube.com/embed/${escapeHtml(yt[1])}" allowfullscreen></iframe>`;
                 const driveVid = v.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-                if (driveVid) return `<iframe src="https://drive.google.com/file/d/${driveVid[1]}/preview" allow="autoplay"></iframe>`;
-                return `<video src="${v}" poster="${fallbackImg}" controls playsinline></video>`;
+                if (driveVid) return `<iframe src="https://drive.google.com/file/d/${escapeHtml(driveVid[1])}/preview" allow="autoplay"></iframe>`;
+                return `<video src="${escapeHtml(v)}" poster="${escapeHtml(fallbackImg)}" controls playsinline></video>`;
             }
-            return `<img src="${fallbackImg}" alt="${title}" onerror="handleImgFallback(this)">`;
+            return `<img src="${escapeHtml(fallbackImg)}" alt="${escapeHtml(title)}" onerror="handleImgFallback(this)">`;
         }
 
         function renderArchive() {
@@ -675,16 +802,16 @@
             if (!grid) return;
             const items = (RAW_ARCHIVE_ITEMS || []).filter(x => x && x.title && x.show !== false);
             if (!items.length) {
-                grid.innerHTML = `<div class="archive-card"><div class="archive-media"><div class="archive-black-screen"></div></div></div>`;
+                grid.innerHTML = `<div class="archive-empty">ئەرشیڤ هێشتا ڤالایە — ڤیدیۆ و وێنەیێن خۆ زێدە بکە.</div>`;
                 return;
             }
             grid.innerHTML = items.map(item => `
                 <article class="archive-card">
                     <div class="archive-media">${buildArchiveMedia(item)}</div>
                     <div class="archive-body">
-                        <h3>${item.title}</h3>
-                        ${item.desc ? `<p>${item.desc}</p>` : ""}
-                        ${item.meta ? `<div class="archive-meta">${item.meta}</div>` : ""}
+                        <h3>${escapeHtml(item.title)}</h3>
+                        ${item.desc ? `<p>${escapeHtml(item.desc)}</p>` : ""}
+                        ${item.meta ? `<div class="archive-meta">${escapeHtml(item.meta)}</div>` : ""}
                     </div>
                 </article>
             `).join("");
@@ -699,9 +826,9 @@
                 { name: "Viber", cls: "tile-viber", url: SOCIAL_LINKS.viber, icon: "https://cdn.simpleicons.org/viber/ffffff", fb: "VB" }
             ];
             document.getElementById("social-links").innerHTML = apps.map(a => `
-                <a class="app-tile ${a.cls}" href="${a.url}" target="_blank" rel="noopener">
-                    <div class="app-squircle"><img src="${a.icon}" alt="${a.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="app-fallback" style="display:none;">${a.fb}</span></div>
-                    <span class="app-name">${a.name}</span>
+                <a class="app-tile ${a.cls}" href="${escapeHtml(a.url)}" target="_blank" rel="noopener">
+                    <div class="app-squircle"><img src="${escapeHtml(a.icon)}" alt="${escapeHtml(a.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="app-fallback" style="display:none;">${escapeHtml(a.fb)}</span></div>
+                    <span class="app-name">${escapeHtml(a.name)}</span>
                 </a>
             `).join("");
         }
@@ -714,18 +841,39 @@
             `).join("");
         }
 
-        function toggleDock(e) { e.stopPropagation(); document.getElementById("studio-dock").classList.toggle("open"); }
-        function closeDock() { document.getElementById("studio-dock").classList.remove("open"); }
+        function toggleDock(e) {
+            e.stopPropagation();
+            const dock = document.getElementById("studio-dock");
+            const pill = document.getElementById("studio-pill");
+            const isOpen = dock.classList.toggle("open");
+            pill.setAttribute("aria-expanded", String(isOpen));
+        }
+        function closeDock() {
+            document.getElementById("studio-dock").classList.remove("open");
+            document.getElementById("studio-pill").setAttribute("aria-expanded", "false");
+        }
         document.addEventListener("pointerdown", (e) => {
             const dock = document.getElementById("studio-dock"), pill = document.getElementById("studio-pill");
             if (!dock.contains(e.target) && !pill.contains(e.target)) closeDock();
         }, { passive: true });
 
         function setMode(mode) {
-            const resolved = mode === "auto" ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : mode;
+            const resolved = mode === "auto"
+                ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+                : mode;
             document.body.dataset.mode = resolved;
             ["dark", "light", "auto"].forEach(m => document.getElementById("mode-" + m).classList.toggle("active", m === mode));
             localStorage.setItem("nzar_mode_pref", mode);
+            if (autoModeMediaQuery) {
+                autoModeMediaQuery.onchange = null;
+                autoModeMediaQuery = null;
+            }
+            if (mode === "auto") {
+                autoModeMediaQuery = window.matchMedia("(prefers-color-scheme: light)");
+                autoModeMediaQuery.onchange = (e) => {
+                    document.body.dataset.mode = e.matches ? "light" : "dark";
+                };
+            }
         }
 
         function setPalette(paletteId) { document.body.dataset.palette = paletteId; renderRoyalPalettes(paletteId); localStorage.setItem("nzar_palette_v2", paletteId); }
@@ -734,34 +882,34 @@
         function resetStudio() { setMode("dark"); setPalette(DEFAULT_PALETTE); setBlur(10); document.getElementById("blur-slider").value = 10; closeDock(); }
 
         function renderServices() {
-            document.getElementById("services-grid").innerHTML = SERVICES
+            let visibleIndex = 0;
+            const cards = SERVICES
                 .map((item, idx) => ({ item, idx }))
                 .filter(({ item }) => item.active !== false)
-                .map(({ item, idx }) => `
-                    <div class="service-card" onclick="openModal(${idx})">
-                        <div class="card-img-wrap">
-                            <img src="${item.img}" alt="${item.title}" loading="${idx < 3 ? 'eager' : 'lazy'}" onerror="handleImgFallback(this)">
-                            <div class="card-number">${idx + 1}</div>
+                .map(({ item, idx }) => {
+                    visibleIndex++;
+                    const imgSrc = item.img || FALLBACK_IMG;
+                    return `
+                        <div class="service-card" tabindex="0" role="button" aria-label="${escapeHtml(item.title)}" onclick="openModal(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(${idx});}">
+                            <div class="card-img-wrap">
+                                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" loading="${idx < 3 ? 'eager' : 'lazy'}" onerror="handleImgFallback(this)">
+                                <div class="card-number">${visibleIndex}</div>
+                            </div>
+                            <div class="card-body">
+                                <div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.desc)}</p></div>
+                                <div class="card-btn">دیتنا جۆرێن کاری ←</div>
+                            </div>
                         </div>
-                        <div class="card-body">
-                            <div><h3>${item.title}</h3><p>${item.desc}</p></div>
-                            <div class="card-btn">دیتنا جۆرێن کاری ←</div>
-                        </div>
-                    </div>
-                `).join("");
-        }
-
-        function populateServiceSelect() {
-            const select = document.getElementById("req-service");
-            const prev = select.value;
-            select.innerHTML = SERVICES.map((s, i) => `<option value="${i}">${s.title}</option>`).join("");
-            select.value = prev || "0";
+                    `;
+                }).join("");
+            document.getElementById("services-grid").innerHTML = cards;
         }
 
         const lightbox = document.getElementById("lightbox");
         function openLightbox(index) {
             const sub = currentSubItems[index];
             if (!sub) return;
+            lastFocusedBeforeLightbox = document.activeElement;
             const imgEl = document.getElementById("lightbox-img");
             delete imgEl.dataset.fbApplied;
             imgEl.src = sub.img || FALLBACK_IMG;
@@ -774,31 +922,34 @@
                 history.pushState({ nzarOverlay: "lightbox" }, "", window.location.href);
                 lightboxHistoryPushed = true;
             }
+            const closeBtn = lightbox.querySelector(".lightbox-close");
+            if (closeBtn) closeBtn.focus();
         }
-        function closeLightbox(fromButton = false) {
+        function closeLightbox() {
             lightbox.classList.remove("active");
+            lightboxHistoryPushed = false;
             updateBodyScrollLock();
-            if (fromButton && lightboxHistoryPushed) {
-                lightboxHistoryPushed = false;
-                ignoreNextPopState = true;
-                history.back();
-            } else {
-                lightboxHistoryPushed = false;
+            if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === "function") {
+                lastFocusedBeforeLightbox.focus();
             }
+            lastFocusedBeforeLightbox = null;
         }
 
         function renderModalSubItems() {
-            document.getElementById("modal-items-grid").innerHTML = currentSubItems.length
-                ? currentSubItems.map((sub, i) => `
-                    <div class="sub-item-card">
-                        <img src="${sub.img}" alt="${sub.title}" onerror="handleImgFallback(this)" onclick="openLightbox(${i})">
-                        <div class="sub-item-body">
-                            <strong>${sub.title}</strong>
-                            <span>${sub.desc}</span>
-                        </div>
+            const grid = document.getElementById("modal-items-grid");
+            if (!currentSubItems.length) {
+                grid.innerHTML = `<p style="color:var(--text-muted);font-size:0.86rem;">هیچ وردەکارییەک بۆ ئەم بەشە لە Service_Items تۆمار نەکراوە.</p>`;
+                return;
+            }
+            grid.innerHTML = currentSubItems.map((sub, i) => `
+                <div class="sub-item-card">
+                    <img src="${escapeHtml(sub.img)}" alt="${escapeHtml(sub.title)}" onerror="handleImgFallback(this)" onclick="openLightbox(${i})">
+                    <div class="sub-item-body">
+                        <strong>${escapeHtml(sub.title)}</strong>
+                        <span>${escapeHtml(sub.desc)}</span>
                     </div>
-                `).join("")
-                : `<p style="color:var(--text-muted);font-size:0.86rem;">هیچ وردەکارییەک بۆ ئەم بەشە لە Service_Items تۆمار نەکراوە.</p>`;
+                </div>
+            `).join("");
         }
 
         const modal = document.getElementById("modal");
@@ -807,12 +958,19 @@
             activeServiceIndex = idx;
             const item = SERVICES[idx];
             if (!item) return;
-            if (!isRefresh) {
-                document.getElementById("modal-media-wrap").innerHTML = `${buildMediaElement(item.video, item.img, item.title)}<button class="close-btn" onclick="closeModal(true)">&times;</button>`;
-                modalContent.scrollTop = 0;
+            if (!isRefresh) lastFocusedBeforeModal = document.activeElement;
+            const mediaKey = `${item.video || ""}|${item.img || ""}|${item.title || ""}`;
+            if (!isRefresh || mediaKey !== lastModalMediaKey) {
+                document.getElementById("modal-media-wrap").innerHTML = `${buildMediaElement(item.video, item.img || FALLBACK_IMG, item.title)}<button type="button" class="modal-back-btn" onclick="closeModal()">← Back</button><button type="button" class="close-btn" aria-label="×" onclick="closeModal()">&times;</button>`;
+                lastModalMediaKey = mediaKey;
+                if (!isRefresh) modalContent.scrollTop = 0;
             }
             document.getElementById("modal-title").textContent = item.title;
             document.getElementById("modal-desc").textContent = item.desc;
+            const reqBtn = document.getElementById("modal-req-btn");
+            if (reqBtn) {
+                reqBtn.href = `https://wa.me/${SOCIAL_LINKS.whatsappNumber}?text=${encodeURIComponent(`${AUTO_MSG}\n${item.title}`)}`;
+            }
             const key = canonicalKey(item.key || "");
             currentSubItems = (RAW_SERVICE_ITEMS[key] || []).map(sub => ({ ...sub }));
             renderModalSubItems();
@@ -822,83 +980,82 @@
                 history.pushState({ nzarOverlay: "modal" }, "", window.location.href);
                 modalHistoryPushed = true;
             }
-        }
-        function closeModal(fromButton = false) {
-            modal.classList.remove("active");
-            updateBodyScrollLock();
-            if (fromButton && modalHistoryPushed) {
-                modalHistoryPushed = false;
-                ignoreNextPopState = true;
-                history.back();
-            } else {
-                modalHistoryPushed = false;
+            if (!isRefresh) {
+                const closeBtn = modal.querySelector(".close-btn");
+                if (closeBtn) closeBtn.focus();
             }
         }
-        modal.addEventListener("click", e => { if (e.target === modal) closeModal(true); });
-
-        function jumpToRequestFromModal() {
-            document.getElementById("req-service").value = String(activeServiceIndex);
-            closeModal(true);
-            goToSection("sec-contact", document.getElementById("nav-contact"));
+        function closeModal() {
+            modal.classList.remove("active");
+            modalHistoryPushed = false;
+            updateBodyScrollLock();
+            if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+                lastFocusedBeforeModal.focus();
+            }
+            lastFocusedBeforeModal = null;
+            lastModalMediaKey = "";
         }
+        modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 
         window.addEventListener("popstate", () => {
-            if (ignoreNextPopState) {
-                ignoreNextPopState = false;
-                return;
-            }
             if (lightbox.classList.contains("active")) {
-                lightbox.classList.remove("active");
-                lightboxHistoryPushed = false;
-                updateBodyScrollLock();
+                closeLightbox();
                 return;
             }
             if (modal.classList.contains("active")) {
-                modal.classList.remove("active");
-                modalHistoryPushed = false;
-                updateBodyScrollLock();
+                closeModal();
                 return;
             }
             const dock = document.getElementById("studio-dock");
             if (dock.classList.contains("open")) {
                 closeDock();
-                return;
             }
-            history.pushState({ nzarGuard: true }, "", window.location.href);
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                if (lightbox.classList.contains("active")) { closeLightbox(); return; }
+                if (modal.classList.contains("active")) { closeModal(); return; }
+                closeDock();
+            }
         });
 
         document.addEventListener("visibilitychange", () => {
             if (document.visibilityState === "visible") {
                 syncAllFromSheet();
+                updateIraqClock();
             }
         });
 
-        function submitRequest(e) {
-            e.preventDefault();
-            const idx = Number(document.getElementById("req-service").value || 0);
-            const name = document.getElementById("req-name").value.trim();
-            const phone = document.getElementById("req-phone").value.trim();
-            const service = (SERVICES[idx] && SERVICES[idx].title) || "";
-            const details = document.getElementById("req-details").value.trim();
-            const text = encodeURIComponent(`${AUTO_MSG}\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDetails: ${details}`);
-            window.open(`https://wa.me/${SOCIAL_LINKS.whatsappNumber}?text=${text}`, "_blank", "noopener");
-        }
-
-        document.addEventListener("DOMContentLoaded", () => {
+        document.addEventListener("DOMContentLoaded", async () => {
             history.replaceState({ nzarRoot: true }, "", window.location.href);
-            history.pushState({ nzarGuard: true }, "", window.location.href);
+            startFastSplashLoader();
+            updateIraqClock();
+            clockIntervalId = setInterval(updateIraqClock, 1000);
             setMode(localStorage.getItem("nzar_mode_pref") || "dark");
             setPalette(localStorage.getItem("nzar_palette_v2") || DEFAULT_PALETTE);
             setBlur(localStorage.getItem("nzar_blur") || "10");
-            setDeviceMode(localStorage.getItem("nzar_device_mode") || "desktop");
+            setDeviceMode(detectDevice());
             document.getElementById("blur-slider").value = localStorage.getItem("nzar_blur") || "10";
             renderSocialLinks();
-            renderServices();
-            renderArchive();
-            populateServiceSelect();
-            syncAllFromSheet();
-            setInterval(syncAllFromSheet, AUTO_SYNC_MS);
-            setTimeout(hideSplash, 1200);
+
+            if (loadSheetCache()) {
+                renderServices();
+                renderArchive();
+            }
+
+            await syncAllFromSheet();
+            syncIntervalId = setInterval(syncAllFromSheet, AUTO_SYNC_MS);
+        });
+
+        window.addEventListener("resize", () => {
+            setDeviceMode(detectDevice());
+        }, { passive: true });
+
+        window.addEventListener("pagehide", () => {
+            if (syncIntervalId) clearInterval(syncIntervalId);
+            if (clockIntervalId) clearInterval(clockIntervalId);
+            if (splashTimerId) clearInterval(splashTimerId);
         });
     </script>
 </body>
